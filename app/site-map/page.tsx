@@ -5,7 +5,7 @@ import { getAllPosts, UNLISTED_PAGES } from "@/lib/posts";
 export const metadata: Metadata = {
     title: "Sitemap",
     description: "Every page on this site, including standalone pages not listed on the home page.",
-    alternates: { canonical: "/sitemap" },
+    alternates: { canonical: "/site-map" },
 };
 
 type Entry = { href: string; title: string; date?: string; note?: string };

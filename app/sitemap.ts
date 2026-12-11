@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
         { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
         { url: `${SITE_URL}/apps`, changeFrequency: "monthly", priority: 0.5 },
-        { url: `${SITE_URL}/sitemap`, changeFrequency: "monthly", priority: 0.3 },
+        { url: `${SITE_URL}/site-map`, changeFrequency: "monthly", priority: 0.3 },
     ];
 
     const postRoutes: MetadataRoute.Sitemap = posts
