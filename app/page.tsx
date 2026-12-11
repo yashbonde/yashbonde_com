@@ -75,7 +75,7 @@ export default function Home() {
             className="hover:link-hover transition-colors"
           >
             See source
-          </a> · <a href="/site-map" className="hover:link-hover transition-colors">Sitemap</a>.
+          </a> · <a href="/pages" className="hover:link-hover transition-colors">Sitemap</a>.
         </p>
       </div>
     </section>
