@@ -1,4 +1,4 @@
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, UNLISTED_PAGES } from "@/lib/posts";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -43,6 +43,10 @@ export function GET() {
 ## Writing
 
 ${posts.map(line).join("\n")}
+
+## Other pages
+
+${UNLISTED_PAGES.map((p) => `- [${p.title}](${SITE_URL}${p.url}) — ${p.date.slice(0, 4)}${p.description ? ` (${p.description})` : ""}`).join("\n")}
 `;
 
     return new Response(body, {

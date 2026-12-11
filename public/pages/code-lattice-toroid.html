@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A Code Lattice case study of Toroid, an agent harness: five proposed changes, each backed by 1,725 real tool calls.">
+<title>Code Lattice for Toroid</title>
+<style>
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#16191d);--fg:light-dark(#1d1d1f,#e6e8eb);--muted:light-dark(#6e6e73,#9aa1ab);
+  --line:light-dark(#e5e5ea,#2a2e35);--track:light-dark(#ececf0,#2a2e35);--soft:light-dark(#f6f6f8,#1d2126);
+  --blue:light-dark(#0a6cdf,#6ea2ff);--read:light-dark(#1f9d48,#46c774);--write:light-dark(#e3840b,#f0a43a);
+  --deny:light-dark(#e0352b,#ff6f61);--cap:light-dark(#3b4250,#c9ced8);--new:light-dark(#7a4cd9,#a98bff);--gone:light-dark(#b0b0b5,#5c636d)
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+main{width:min(1080px,calc(100% - 32px));margin:36px auto 64px}
+a{color:var(--blue)}
+code{font:.88em var(--mono)}
+.eyebrow{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1{margin:4px 0 6px;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.byline{margin:0 0 18px;color:var(--muted);font-size:12px}
+.byline a{color:inherit}.byline .me{color:var(--fg);font-weight:600;text-decoration:none}
+h2{margin:48px 0 4px;font-size:19px;letter-spacing:-.02em}
+h2 .n{color:var(--muted);font-weight:500;margin-right:6px}
+.lede{max-width:760px;margin:0 0 12px}
+p.note{color:var(--muted);font-size:12.5px;max-width:760px;margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0 8px}
+.kpi{background:var(--bg);padding:12px 14px}
+.kpi b{display:block;font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12px}
+/* proposals at a glance */
+.glance{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0 4px}
+.glance th{color:var(--muted);font-size:10.5px;text-align:left;text-transform:uppercase;letter-spacing:.07em;font-weight:600;padding:0 14px 8px 0;border-bottom:1px solid var(--fg)}
+.glance td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.glance td:first-child{font:600 13px var(--mono);white-space:nowrap}
+.glance a{color:inherit;text-decoration:none;font-weight:600}.glance a:hover{text-decoration:underline}
+.pill{display:inline-block;font:700 10px var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.evo{color:var(--new);background:color-mix(in srgb,var(--new) 12%,transparent)}
+.pill.ero{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.pill.cap{color:var(--cap);background:color-mix(in srgb,var(--cap) 14%,transparent)}
+/* proposal detail */
+.prop{border:1px solid var(--line);border-radius:12px;padding:16px 20px 14px;margin:16px 0;scroll-margin-top:16px}
+.prop header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prop header .id{font:600 13px var(--mono);color:var(--muted)}
+.prop h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.prop .why{margin:8px 0 12px;max-width:820px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.ba>div{background:var(--soft);border-radius:8px;padding:10px 12px}
+.ba .lbl{font:700 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ba pre{margin:0;font:12px/1.55 var(--mono);white-space:pre-wrap}
+.ba .arrow{align-self:center;color:var(--muted);font-size:18px;background:none;padding:0}
+.ba del{color:var(--gone);text-decoration:line-through}.ba ins{color:var(--new);text-decoration:none;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 24px;margin:12px 0 0;font-size:13px}
+.facts dt{color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.facts dd{margin:0}
+@media(max-width:700px){.ba{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg);justify-self:center}}
+/* charts */
+.toggle{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.toggle button{font:600 12px var(--sans);padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.toggle .note{margin-left:6px;color:var(--muted);font:11px var(--mono)}
+.bars{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr) auto;gap:7px 14px;align-items:center;font-size:13px;max-width:860px}
+.bars .k{font-weight:600}.bars .k code{font:600 12.5px var(--mono)}
+.bars .bar{position:relative;height:16px;background:var(--track);border-radius:3px;overflow:hidden}
+.bars .seg{position:absolute;top:0;height:100%}
+.bars .v{font:12px var(--mono);color:var(--muted);white-space:nowrap;text-align:right}
+.bars .v b{color:var(--fg);font-weight:600}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:12px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+#sankey svg{display:block;width:100%;min-width:820px;height:auto;font-family:var(--sans)}
+#sankey .halo{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.readout{min-height:18px;color:var(--muted);font:11px var(--mono);margin-top:4px}
+table.t{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 4px}
+table.t th{color:var(--muted);font-size:10.5px;text-align:left;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+table.t th,table.t td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.allow{color:var(--read);font-weight:700}.deny{color:var(--deny);font-weight:700}.nudge{color:var(--write);font-weight:700}
+tr.gap td{background:color-mix(in srgb,var(--deny) 7%,transparent)}
+.schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.tbl{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:12px/1.6 var(--mono)}
+.tbl b{display:block;font:600 13px var(--sans);margin-bottom:2px}
+.tbl .fk{color:var(--blue)}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td.n{text-align:left}}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:12px;max-width:860px}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Toroid · agent harness · real traffic</div>
+<h1>Code Lattice for Toroid</h1>
+<p class="byline">Case study for the <a href="/pages/code-lattice-paper.html">Code Lattice paper</a> · <a class="me" href="https://yashbonde.com">Yash Bonde</a> · <a href="https://github.com/yashbonde">GitHub</a> · <a href="https://in.linkedin.com/in/yash-bonde">LinkedIn</a></p>
+
+<p class="lede"><a href="https://github.com/yashbonde/toroid-kernel">Toroid</a> is a small agent harness written in Go: a step loop, a gateway to any model, eight tools and a local trace store. This page reads Toroid's own traffic, every tool call its models made, and turns it into five proposed changes to the harness. Unlike the <a href="/pages/code-lattice-fieldday.html">Fieldday</a> case study, nothing here is synthetic.</p>
+<div class="kpis" id="kpis"></div>
+
+<h2><span class="n">1</span>The proposals</h2>
+<p class="lede">Each row is one pull request the erosion and evolution loop would open. Together they take Toroid from eight tools to seven, move 460 shell calls onto dedicated tools, and leave every guard, log and table in place. A person accepts or rejects each one.</p>
+<table class="glance" id="glance"><thead><tr><th>#</th><th>Kind</th><th>Change</th><th>Evidence from traffic</th><th>Effect</th></tr></thead><tbody></tbody></table>
+<p class="note">Effects are projections: each moved <code>bash</code> call is assumed to become one call to the new tool. None of the proposals is implemented.</p>
+
+<div id="details"></div>
+
+<h2><span class="n">2</span>The lattice, before and after</h2>
+<p class="lede">Read left to right: what the model was trying to do, the tool it used, the part of Toroid that ran it, and what it touched. Switch to <b>Proposed</b>: the intents on the left and the resources on the right do not change; only the wiring in the middle does. Purple marks what moves.</p>
+<div class="toggle" id="flow-mode"><button type="button" data-mode="current" aria-pressed="true">Current</button><button type="button" data-mode="proposed" aria-pressed="false">Proposed</button><span class="note" id="flow-note"></span></div>
+<div class="scroll" role="region" tabindex="0" aria-label="Toroid lattice: intent, tool, component, resource"><div id="sankey"></div></div>
+<div class="readout" id="sankey-readout">Hover a node or link for details.</div>
+<div class="bars" id="dumb" style="margin-top:20px"></div>
+<div class="key"><span><i style="background:var(--track);outline:1px solid var(--line)"></i>Current</span><span><i style="background:var(--blue)"></i>Proposed, changed</span><span><i style="background:var(--cap)"></i>Proposed, unchanged (caprock)</span></div>
+
+<h2><span class="n">3</span>The evidence</h2>
+<h3 style="margin:16px 0 4px;font-size:15px">Calls per tool</h3>
+<p class="lede" style="font-size:14px"><code>bash</code> carries almost two thirds of all calls. <code>multiedit</code> fails almost half the time.</p>
+<div class="bars" id="tool-bars"></div>
+<div class="key"><span><i style="background:var(--fg)"></i>Succeeded</span><span><i style="background:var(--deny)"></i>Failed</span></div>
+
+<h3 style="margin:28px 0 4px;font-size:15px">What <code>bash</code> is used for</h3>
+<p class="lede" style="font-size:14px">Each <code>bash</code> call grouped by the first program it runs. Searches are the largest group; plain file reads are another 82. These two groups are what proposals P1 and P2 move.</p>
+<div class="bars" id="bash-bars"></div>
+<div class="key"><span><i style="background:var(--new)"></i>Moved by a proposal</span><span><i style="background:var(--fg)"></i>Stays on <code>bash</code></span></div>
+
+<h3 style="margin:28px 0 4px;font-size:15px">Does it depend on the model?</h3>
+<p class="lede" style="font-size:14px" id="models"></p>
+
+<h2><span class="n">4</span>Caprock: what no proposal moves</h2>
+<p class="lede">Toroid's step loop already carries rules that hold the shape: guards that nudge or stop the model, limits on time and depth, and an append-only event log. Every proposal above leaves them as they are. The last row is the one gap, and it is proposal P5.</p>
+<div class="scroll"><table class="t stack" id="caprock"><thead><tr><th>Rule</th><th>Held in</th><th>Action</th><th class="n">Triggered</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin:28px 0 4px;font-size:15px">The store under the caprock</h3>
+<p class="lede" style="font-size:14px">Five append-only tables in <code>~/.toroid/sql.db</code>, plus one transcript file per session.</p>
+<div class="schema" id="schema"></div>
+
+<h2><span class="n">5</span>Twelve situations, before and after</h2>
+<p class="lede">Situations from the traces, or ones the code is written to refuse. The last column shows what changes if the proposals are accepted.</p>
+<div class="scroll"><table class="t stack" id="cases"><thead><tr><th>Situation</th><th>Rule today</th><th>Today</th><th class="n">Seen</th><th>After the proposals</th></tr></thead><tbody></tbody></table></div>
+
+<footer>Data: <code>~/.toroid/sql.db</code> on the author's machine, 31 sessions with tool calls, 16 Aug – 10 Sep 2026; only counts and timings are published, no prompts, file contents or command text. Code: Toroid at commit <code>b5dbdea</code>. Back to the <a href="/pages/code-lattice-paper.html">Code Lattice paper</a>.</footer>
+</main>
+
+<script src="/pages/vendor/d3.v7.9.0.min.js"></script>
+<script src="/pages/vendor/d3-sankey.v0.12.3.min.js"></script>
+<script>
+const fmt = d3.format(',');
+const $ = id => document.getElementById(id);
+
+// ---------- Data, aggregated from Toroid's trace database ----------
+const TOOLS = [ // tool, calls, failed
+  ['bash', 1103, 2], ['read', 420, 0], ['edit', 152, 13], ['write', 29, 0], ['multiedit', 17, 8], ['subagent_async', 2, 0], ['skill', 2, 0]
+];
+// What each bash call ran, by first program. The last field names the proposal that takes it off bash.
+const BASH = [
+  ['Search (grep, rg, find, ls)', 378, 'Search the code', 'P1'], ['Read files (cat, head, tail, wc)', 82, 'Read files', 'P2'],
+  ['Build & test', 153, 'Build & test'], ['Run scripts', 73, 'Build & test'], ['Git', 90, 'Git'],
+  ['Shell plumbing', 99, 'Other shell'], ['Other', 92, 'Other shell'], ['Inspect a database', 55, 'Other shell'],
+  ['sed / awk', 32, 'Read or edit in place'], ['Network (curl, browse)', 26, 'Network'],
+  ['Move & create files', 12, 'Change files'], ['Delete', 11, 'Change files']
+];
+const TOTAL = TOOLS.reduce((s, t) => s + t[1], 0);
+$('kpis').innerHTML = [[fmt(TOTAL), 'tool calls'], ['31', 'sessions'], ['1,643', 'model turns'], ['8', 'tools'],
+  ['76', 'guard interventions'], ['23', 'failed tool calls']].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// ---------- Proposals ----------
+const PROPS = [
+  { id: 'P1', kind: 'evo', kindName: 'Evolution', title: 'Add a search tool',
+    glance: 'New <code>search</code> tool for code search',
+    evidence: '378 of 1,103 <code>bash</code> calls (34%) only ran <code>grep</code>, <code>rg</code>, <code>find</code> or <code>ls</code>.',
+    effect: '<code>bash</code> −378 calls; tools +1',
+    why: 'Search is the most common thing the models do through the shell. As shell commands, searches have no schema, no output bound of their own, and look like any other command in the event log.',
+    before: 'bash { command: "rg -n \'fireGuard\' ." }\nbash { command: "find . -name \'*.go\'" }',
+    after: '<ins>search { pattern: "fireGuard", path: ".", glob: "*.go" }</ins>\n→ file:line matches, capped like read',
+    facts: [['Rule', 'Work the models do often gets a typed tool with bounded output and its own events.'],
+      ['Stays the same', 'Output cap (12,000 characters), event log, work directory.'], ['Risk', 'Models keep using bash out of habit; the tool description must say when to prefer it.']] },
+  { id: 'P2', kind: 'ero', kindName: 'Erosion', title: 'Stop using bash to read files',
+    glance: 'Route <code>cat</code>, <code>head</code>, <code>tail</code> and <code>wc</code> to <code>read</code>',
+    evidence: '82 <code>bash</code> calls only printed a file that <code>read</code> can already open.',
+    effect: '<code>bash</code> −82 calls',
+    why: 'No new structure is needed: <code>read</code> already exists and handles line ranges, images and PDFs. Reads through the shell skip its binary check and its output cap.',
+    before: 'bash { command: "head -50 kernel.go" }',
+    after: 'read { path: "kernel.go", limit: 50 }',
+    facts: [['Rule', 'One way to read a file.'], ['Change', 'Tool descriptions only; no code removed.'],
+      ['Stays the same', '<code>read</code> and its 12,000-character cap.']] },
+  { id: 'P3', kind: 'ero', kindName: 'Erosion', title: 'Fold multiedit into edit',
+    glance: 'One <code>edit</code> that takes a list of replacements',
+    evidence: '<code>multiedit</code>: 8 of 17 calls failed, 6 on argument shape. 9 <code>edit</code> calls failed for a missing <code>oldText</code>.',
+    effect: 'tools −1; argument schemas 2 → 1',
+    why: 'The two tools do the same job with different argument names: <code>edit</code> takes <code>oldText</code>, <code>multiedit</code> takes <code>oldString</code>. Most of their failures are arguments in the wrong shape.',
+    before: 'edit      { path, <del>oldText, newText</del> }\nmultiedit { path, edits: [{ <del>oldString, newString</del>, replaceAll }] }',
+    after: 'edit { path, edits: [{ <ins>oldText, newText</ins>, replaceAll }] }\n// one replacement = a list of one',
+    facts: [['Rule', 'One intent, one tool, one argument schema.'], ['Stays the same', 'Exact-match replacement; a missing match is still refused.'],
+      ['Risk', 'Existing prompts that name <code>multiedit</code> need updating.']] },
+  { id: 'P4', kind: 'ero', kindName: 'Erosion', title: 'Fold subagent_async into subagent',
+    glance: 'One <code>subagent</code> with an <code>async</code> flag',
+    evidence: 'Both tools take exactly <code>task</code> and <code>model</code>. Together they were called twice.',
+    effect: 'tools −1',
+    why: 'Running in the background is an option of delegation, not a different action. Two tools with identical arguments also cost prompt space on every turn.',
+    before: 'subagent       { task, model }\nsubagent_async { task, model }',
+    after: 'subagent { task, model, <ins>async: true</ins> }',
+    facts: [['Rule', 'Options are flags, not separate tools.'], ['Stays the same', 'Depth limit of 3; SubagentStart and SubagentStop events.']] },
+  { id: 'P5', kind: 'cap', kindName: 'Caprock', title: 'Confine writes to the work directory',
+    glance: 'Refuse writes outside the session\'s work directory',
+    evidence: '<code>ResolvePath</code> joins relative paths to the work directory but passes absolute and <code>~/</code> paths through unchanged.',
+    effect: 'a new rule; nothing else changes',
+    why: 'Every other limit in Toroid bounds time, turns or depth. Nothing bounds where tools may write. This is a rule to place, not structure to remove, so it is left to a person.',
+    before: 'write { path: "~/.zshrc", … }   → allowed',
+    after: 'write { path: "~/.zshrc", … }   → <ins>refused unless the user allows the path</ins>',
+    facts: [['Rule', 'Tools write only inside the work directory unless the user allows a path.'],
+      ['Decision', 'Human. It changes what the harness is allowed to do.']] }
+];
+document.querySelector('#glance tbody').innerHTML = PROPS.map(p =>
+  `<tr><td>${p.id}</td><td><span class="pill ${p.kind}">${p.kindName}</span></td><td><a href="#${p.id}">${p.glance}</a></td><td>${p.evidence}</td><td>${p.effect}</td></tr>`).join('');
+$('details').innerHTML = PROPS.map(p => `<section class="prop" id="${p.id}">
+  <header><span class="id">${p.id}</span><span class="pill ${p.kind}">${p.kindName}</span><h3>${p.title}</h3></header>
+  <p class="why">${p.why}</p>
+  <div class="ba"><div><div class="lbl">Today</div><pre>${p.before}</pre></div><div class="arrow">→</div><div><div class="lbl">Proposed</div><pre>${p.after}</pre></div></div>
+  <dl class="facts"><div><dt>Evidence</dt><dd>${p.evidence}</dd></div>${p.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+</section>`).join('');
+
+// ---------- Lattice: intent -> tool -> component -> resource ----------
+const COMPONENT = { read: 'File tools', write: 'File tools', edit: 'File tools', multiedit: 'File tools', search: 'File tools',
+  bash: 'Shell process', subagent: 'Child kernel', subagent_async: 'Child kernel', skill: 'Skill loader' };
+const RESOURCE = intent => intent === 'Network' ? 'Network' : intent === 'Delegate' ? 'Subagent session'
+  : intent === 'Load a skill' ? 'Skills folder' : 'Workspace files';
+function paths(proposed) {
+  const out = []; // [intent, tool, value, moved]
+  const direct = { read: 'Read files', edit: 'Change files', write: 'Change files', multiedit: 'Change files', subagent_async: 'Delegate', skill: 'Load a skill' };
+  for (const [tool, n] of TOOLS) {
+    if (tool === 'bash') continue;
+    let t = tool, moved = false;
+    if (proposed && tool === 'multiedit') { t = 'edit'; moved = true; }
+    if (proposed && tool === 'subagent_async') { t = 'subagent'; moved = true; }
+    out.push([direct[tool], t, n, moved]);
+  }
+  for (const [, n, intent, by] of BASH) {
+    let t = 'bash', moved = false;
+    if (proposed && by === 'P1') { t = 'search'; moved = true; }
+    if (proposed && by === 'P2') { t = 'read'; moved = true; }
+    out.push([intent, t, n, moved]);
+  }
+  return out;
+}
+function graph(proposed) {
+  const m = new Map();
+  const add = (s, t, v, moved) => { const k = s + '|' + t + '|' + moved; const o = m.get(k); if (o) o.value += v; else m.set(k, { source: s, target: t, value: v, moved }); };
+  for (const [intent, tool, v, moved] of paths(proposed)) {
+    const T = '§' + tool, C = '¤' + COMPONENT[tool], R = '•' + RESOURCE(intent);
+    add(intent, T, v, moved); add(T, C, v, moved); add(C, R, v, false);
+  }
+  const links = [...m.values()];
+  return { nodes: [...new Set(links.flatMap(l => [l.source, l.target]))].map(id => ({ id })), links };
+}
+const label = id => id.replace(/^[§¤•]/, '');
+const colour = d => d.id === '§search' ? 'var(--new)' : d.id.startsWith('§') ? 'var(--fg)' : d.id.startsWith('¤') ? 'var(--cap)'
+  : d.depth === 0 ? 'var(--blue)' : 'var(--read)';
+function drawSankey(mode) {
+  const proposed = mode === 'proposed', data = graph(proposed);
+  const W = 1040, H = 480, root = d3.select('#sankey'); root.selectAll('*').remove();
+  const svg = root.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', proposed ? 'Proposed lattice' : 'Current lattice');
+  const heads = ['Intent', 'Tool', 'Runs in', 'Touches'];
+  const g = d3.sankey().nodeId(d => d.id).nodeWidth(12).nodePadding(14).nodeSort(null).extent([[160, 34], [W - 150, H - 8]])
+    ({ nodes: data.nodes.map(d => ({ ...d })), links: data.links.map(d => ({ ...d })) });
+  const xs = [0, 1, 2, 3].map(i => g.nodes.find(n => n.depth === i)?.x0 ?? 0);
+  svg.append('g').selectAll('text').data(heads).join('text').attr('x', (d, i) => i === 0 ? xs[0] - 8 : xs[i] + 6).attr('y', 14)
+    .attr('text-anchor', (d, i) => i === 0 ? 'end' : 'start').attr('font-size', 10.5).attr('font-weight', 700)
+    .attr('letter-spacing', '.08em').attr('fill', 'var(--muted)').text(d => d.toUpperCase());
+  const read = $('sankey-readout');
+  const base = d => d.moved ? .6 : .22;
+  const link = svg.append('g').attr('fill', 'none').selectAll('path').data(g.links).join('path')
+    .attr('d', d3.sankeyLinkHorizontal()).attr('stroke', d => d.moved ? 'var(--new)' : 'var(--gone)')
+    .attr('stroke-opacity', base).attr('stroke-width', d => Math.max(1, d.width))
+    .on('mouseenter', (e, d) => read.textContent = `${label(d.source.id)} → ${label(d.target.id)}: ${fmt(d.value)} calls${d.moved ? ' · moved by a proposal' : ''}`);
+  const node = svg.append('g').selectAll('g').data(g.nodes).join('g');
+  node.append('rect').attr('x', d => d.x0).attr('y', d => d.y0).attr('width', d => d.x1 - d.x0)
+    .attr('height', d => Math.max(1.5, d.y1 - d.y0)).attr('rx', 2).attr('fill', colour);
+  node.append('text').attr('class', 'halo').attr('x', d => d.depth === 0 ? d.x0 - 8 : d.x1 + 6).attr('y', d => (d.y0 + d.y1) / 2)
+    .attr('dy', '.35em').attr('text-anchor', d => d.depth === 0 ? 'end' : 'start').attr('font-size', 12)
+    .attr('font-family', d => d.id.startsWith('§') ? 'var(--mono)' : 'var(--sans)').attr('font-weight', d => d.id.startsWith('§') ? 600 : 500)
+    .attr('fill', d => d.id === '§search' ? 'var(--new)' : 'var(--fg)').text(d => `${label(d.id)}  ${fmt(d.value)}`);
+  node.on('mouseenter', (e, d) => { read.textContent = `${label(d.id)}: ${fmt(d.value)} calls`;
+    link.attr('stroke-opacity', l => l.source === d || l.target === d ? .75 : .06); })
+    .on('mouseleave', () => link.attr('stroke-opacity', base));
+  const tools = g.nodes.filter(n => n.id.startsWith('§')), bash = g.nodes.find(n => n.id === '§bash').value;
+  $('flow-note').textContent = `${tools.length} tools with traffic · ${fmt(bash)} bash calls`;
+}
+const fl = $('flow-mode');
+fl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawSankey(b.dataset.mode); });
+drawSankey('current');
+
+$('dumb').innerHTML = [['Tools', 8, 7], ['Edit argument schemas', 2, 1], ['bash calls', 1103, 643], ['Calls through a dedicated tool', 622, 1082],
+  ['Guards', 5, 5], ['Store tables', 5, 5], ['Event kinds', 20, 20]].map(([k, c, p]) => {
+  const kept = c === p, max = Math.max(c, p), w = p / max * 100, cw = c / max * 100;
+  return `<span class="k">${k}</span><span class="bar" role="img" aria-label="${k}: ${c} to ${p}"><span class="seg" style="left:0;width:${cw}%;background:var(--line)"></span><span class="seg" style="left:0;top:4px;height:8px;width:${w}%;background:${kept ? 'var(--cap)' : 'var(--blue)'};border-radius:2px"></span></span><span class="v">${fmt(c)} → <b>${fmt(p)}</b></span>`;
+}).join('');
+
+// ---------- Evidence charts ----------
+function bars(el, rows) {
+  const max = Math.max(...rows.map(r => r.v));
+  el.innerHTML = rows.map(r => `<span class="k">${r.label}</span><span class="bar" role="img" aria-label="${r.text}: ${r.v}">${
+    r.segs.map(([from, n, c]) => `<span class="seg" style="left:${from / max * 100}%;width:${Math.max(n / max * 100, n ? .7 : 0)}%;background:${c}"></span>`).join('')
+  }</span><span class="v">${r.note}</span>`).join('');
+}
+bars($('tool-bars'), TOOLS.map(([t, n, f]) => ({ label: `<code>${t}</code>`, text: t, v: n,
+  segs: [[0, n - f, 'var(--fg)'], [n - f, f, 'var(--deny)']], note: `<b>${fmt(n)}</b>${f ? ` · ${f} failed (${Math.round(f / n * 100)}%)` : ''}` })));
+bars($('bash-bars'), BASH.map(([l, n, , by]) => ({ label: l, text: l, v: n, segs: [[0, n, by ? 'var(--new)' : 'var(--fg)']],
+  note: `<b>${fmt(n)}</b>${by ? ` · ${by}` : ''}` })));
+
+$('models').innerHTML = 'The traffic came from several models: DeepSeek V4 Flash and Pro made 977 of the 1,725 calls (57%), and six other models made the rest. ' +
+  'The model is a condition of the analysis, not part of the lattice, so each pattern was checked on both groups before it became a proposal. The search pattern behind P1 holds for both: ' +
+  '<b>36%</b> of DeepSeek V4\'s <code>bash</code> calls were searches, and <b>33%</b> of the other models\'. DeepSeek V4 also leaned on the shell less overall ' +
+  '(57% of its calls, against 73% for the others), so the proposals would change the least for it.';
+
+// ---------- Caprock ----------
+const cls = a => ({ Deny: 'deny', Stop: 'deny', Nudge: 'nudge', Allow: 'allow' })[a] || '';
+document.querySelector('#caprock tbody').innerHTML = [
+  ['Inspection guard: 8 turns of reading with no edit', 'steploop.go', 'Nudge', 36],
+  ['Validation guard: tests run twice with no edit between', 'steploop.go', 'Nudge', 25],
+  ['Completion guard: files changed but not validated', 'steploop.go', 'Nudge', 14],
+  ['Loop guard: identical calls with identical results', 'steploop.go', 'Stop', 0],
+  ['At most 100 tool turns per run (MaxIter)', 'steploop.go', 'Stop', 1],
+  ['Subagents nest at most 3 deep', 'kernel.go', 'Deny', 0],
+  ['A shell command runs 120 s by default, never over 600 s', 'tools/bash.go', 'Deny', 1],
+  ['Tool output over 12,000 characters is cut and saved to a file', 'tools/path.go', 'Truncate', '–'],
+  ['Every call and result is written to the event log', 'store.go', 'Record', '3,450'],
+  ['Writes stay inside the work directory (P5)', 'not held', 'Allow', '–']
+].map(([r, w, a, n], i, all) => `<tr${i === all.length - 1 ? ' class="gap"' : ''}><td>${r}</td><td><code>${w}</code></td><td class="${cls(a)}">${a}</td><td class="n">${n}</td></tr>`).join('');
+
+$('schema').innerHTML = [
+  ['traces', ['trace_id', 'title', 'started_at · ended_at', '<span class="fk">previous_trace_id → traces</span>']],
+  ['spans', ['<span class="fk">trace_id → traces</span>', 'span_id', '<span class="fk">parent_span_id → spans</span>', 'model · title', 'started_at · ended_at']],
+  ['events', ['<span class="fk">trace_id, span_id → spans</span>', 'ts · seq', 'kind', 'data (JSON)']],
+  ['costs', ['<span class="fk">trace_id, span_id → spans</span>', 'ts', 'turn_usd · total_usd']],
+  ['memories', ['<span class="fk">span_id → spans</span>', 'data']],
+  ['sessions/&lt;id&gt;/transcript.jsonl', ['one line per message', 'outside the database']]
+].map(([n, cols]) => `<div class="tbl"><b>${n}</b>${cols.join('<br>')}</div>`).join('');
+
+// ---------- Twelve situations ----------
+document.querySelector('#cases tbody').innerHTML = [
+  ['The model searches the code through bash', 'none', 'Allow', 378, '<code>search</code> tool, with bounded output (P1)'],
+  ['The model prints a file with cat or head', 'none', 'Allow', 82, '<code>read</code>, with its binary check and cap (P2)'],
+  ['<code>edit</code> is sent without <code>oldText</code>', 'path and oldText required', 'Deny', 9, 'Still refused; one schema to learn instead of two (P3)'],
+  ['<code>multiedit</code> gets a malformed list of edits', 'edits must parse', 'Deny', 6, 'Tool removed; the same check runs inside <code>edit</code> (P3)'],
+  ['The text to replace is not in the file', 'oldText must match', 'Deny', 6, 'Unchanged'],
+  ['A background subagent is started', 'depth ≤ 3', 'Allow', 2, '<code>subagent</code> with <code>async: true</code> (P4)'],
+  ['A tool writes to an absolute path outside the project', 'none', 'Allow', '–', 'Refused unless the user allows the path (P5)'],
+  ['The model reads for 8 turns without changing anything', 'inspection guard', 'Nudge', 36, 'Unchanged'],
+  ['The model tries to finish after editing, without testing', 'completion guard', 'Nudge', 14, 'Unchanged'],
+  ['A run reaches 100 tool turns', 'turns ≤ MaxIter', 'Stop', 1, 'Unchanged'],
+  ['<code>bash</code> asks for a timeout outside 1–600 s', '1 ≤ timeout ≤ 600', 'Deny', 1, 'Unchanged'],
+  ['A subagent tries to start a fourth level', 'depth ≤ 3', 'Deny', 0, 'Unchanged']
+].map(([s, r, d, n, a]) => `<tr><td>${s}</td><td><code>${r}</code></td><td class="${cls(d)}">${d}</td><td class="n">${n}</td><td>${a}</td></tr>`).join('');
+</script>
+</body>
+</html>

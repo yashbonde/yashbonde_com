@@ -361,7 +361,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             className="hover:link-hover transition-colors"
                         >
                             Suggest changes
-                        </a>.
+                        </a> · <a href="/sitemap" className="hover:link-hover transition-colors">Sitemap</a>.
                     </p>
                 </div>
             </div>

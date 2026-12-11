@@ -1,12 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
-import { getCombinedPosts, getAllTags } from "@/lib/posts";
+import { getCombinedPosts } from "@/lib/posts";
+import { TAG_GROUPS, postInGroup } from "@/lib/tag-groups";
 import LandingBlogList from "@/components/LandingBlogList";
 
 export default function Home() {
   const posts = getCombinedPosts();
-  const tags = getAllTags();
+  // Landing filters are tag groups; only show groups that have posts.
+  const tags = TAG_GROUPS.map((g) => g.name).filter((name) =>
+    posts.some((p) => postInGroup(p.frontMatter.tags, name))
+  );
 
   return (
     <section className="max-w-3xl mx-auto">
@@ -39,7 +43,7 @@ export default function Home() {
               Working on neural networks and automata theory.
               I think we can build an end to end neural computer by 2030.
               My we<span className="font-semibold">b-log</span> is a bunch of structured thoughts, code commits or tweets over the years.
-              Subscrible on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline text-link hover:text-link-hover">
+              Follow on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline text-link hover:text-link-hover">
                 LinkedIn
               </a>, <a href="https://x.com/bondebhai" target="_blank" rel="noopener noreferrer" className="underline text-link hover:text-link-hover">
                 X
@@ -71,7 +75,7 @@ export default function Home() {
             className="hover:link-hover transition-colors"
           >
             See source
-          </a>.
+          </a> · <a href="/sitemap" className="hover:link-hover transition-colors">Sitemap</a>.
         </p>
       </div>
     </section>

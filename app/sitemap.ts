@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, UNLISTED_PAGES } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
         { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
         { url: `${SITE_URL}/apps`, changeFrequency: "monthly", priority: 0.5 },
+        { url: `${SITE_URL}/sitemap`, changeFrequency: "monthly", priority: 0.3 },
     ];
 
     const postRoutes: MetadataRoute.Sitemap = posts
@@ -21,5 +22,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.7,
         }));
 
-    return [...staticRoutes, ...postRoutes];
+    // Standalone HTML pages served from public/, listed on the landing page or not.
+    const htmlRoutes: MetadataRoute.Sitemap = [
+        ...posts
+            .filter((p) => p.url?.startsWith("/"))
+            .map((p) => ({ url: p.url!, date: p.frontMatter.date })),
+        ...UNLISTED_PAGES,
+    ].map((p) => ({
+        url: `${SITE_URL}${p.url}`,
+        lastModified: p.date ? new Date(p.date) : undefined,
+        changeFrequency: "yearly",
+        priority: 0.6,
+    }));
+
+    return [...staticRoutes, ...postRoutes, ...htmlRoutes];
 }

@@ -2,6 +2,8 @@
 @import "katex/dist/katex.min.css";
 
 :root {
+  /* SF Pro on Apple devices, Arial elsewhere */
+  --font-source-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Arial, sans-serif;
   /* Book-inspired color palette */
   --paper: #ffffff;
   --canvas: #e7e7e7;

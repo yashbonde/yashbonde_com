@@ -108,6 +108,15 @@ const POST_INDEX: { slug: string; url?: string; title: string; date: string; tag
     { slug: "typesetting", title: "Typesetting and the Software of Making", date: "2018-08-14", tags: ["Notes"] },
 ];
 
+// Standalone HTML pages that are published (sitemap, /sitemap, llms.txt) but kept
+// off the landing page list.
+export const UNLISTED_PAGES: { url: string; title: string; date: string; description?: string }[] = [
+    { url: "/pages/code-lattice-paper.html", title: "Code Lattice: Traffic-Shaped Codebases Under Human Judgement", date: "2026-12-09", description: "Research paper" },
+    { url: "/pages/code-lattice-related-work.html", title: "Code Lattice: Related Work", date: "2026-12-06", description: "Annotated survey for the paper" },
+    { url: "/pages/code-lattice-fieldday.html", title: "Code Lattice for Fieldday", date: "2026-12-06", description: "Interactive case study for the paper" },
+    { url: "/pages/code-lattice-toroid.html", title: "Code Lattice for Toroid", date: "2026-12-10", description: "Case study on real agent-harness traffic" },
+];
+
 function getIndexedPosts(): Post[] {
     return POST_INDEX.map(p => {
         let fileFrontMatter: Record<string, unknown> = {};

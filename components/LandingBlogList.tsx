@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
+import { postInGroup, resolveFilter } from "@/lib/tag-groups";
 
 type Post = {
     slug: string;
@@ -68,7 +69,7 @@ function EmptyFilterState({ tag, onClear }: { tag: string; onClear: () => void }
 export default function LandingBlogList({ initialPosts, initialTags }: LandingBlogListProps) {
     const searchParams = useSearchParams();
     const [selectedFilter, setSelectedFilter] = useState<string | null>(
-        searchParams.get("tag")
+        resolveFilter(searchParams.get("tag"))
     );
     const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
@@ -94,34 +95,12 @@ export default function LandingBlogList({ initialPosts, initialTags }: LandingBl
         return colors;
     }, [initialTags, randomSeed]);
 
-    const availableYears = useMemo(() => {
-        const years = new Set<string>();
-        initialPosts.forEach(post => {
-            if (post.frontMatter.date) {
-                const year = post.frontMatter.date.split('-')[0];
-                years.add(year);
-            }
-        });
-        return Array.from(years).sort((a, b) => b.localeCompare(a));
-    }, [initialPosts]);
-
     const filteredPosts = useMemo(() => {
         if (!selectedFilter) {
             return initialPosts;
         }
 
-        // Check if the filter is a year (all digits)
-        const isYear = /^\d{4}$/.test(selectedFilter);
-
-        return initialPosts.filter(post => {
-            if (isYear) {
-                if (!post.frontMatter.date) return false;
-                const year = post.frontMatter.date.split('-')[0];
-                return year === selectedFilter;
-            } else {
-                return post.frontMatter.tags && post.frontMatter.tags.includes(selectedFilter);
-            }
-        });
+        return initialPosts.filter(post => postInGroup(post.frontMatter.tags, selectedFilter));
     }, [selectedFilter, initialPosts]);
 
     const featuredPosts = useMemo(() => {
@@ -148,6 +127,14 @@ export default function LandingBlogList({ initialPosts, initialTags }: LandingBl
     const syncFilterToUrl = useCallback((filter: string | null) => {
         const url = filter ? `/?tag=${encodeURIComponent(filter)}` : "/";
         window.history.replaceState(null, "", url);
+    }, []);
+
+    // Rewrite old links (a specific tag or a year) to the group they now map to.
+    useEffect(() => {
+        const param = searchParams.get("tag");
+        if (param && param !== selectedFilter) syncFilterToUrl(selectedFilter);
+        // Only on first load.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const handleFilterClick = (filter: string) => {
@@ -300,42 +287,9 @@ export default function LandingBlogList({ initialPosts, initialTags }: LandingBl
             <h2 id="archive-heading" className="archive-heading">Writing, artifacts &amp; links</h2>
             <div className="mb-8">
                 {/* Filters */}
-                {(initialTags.length > 0 || availableYears.length > 0) && (
+                {initialTags.length > 0 && (
                     <div className="flex flex-wrap gap-2 font-mono text-xs">
-                        {/* Year Filters */}
-                        {availableYears.map(year => {
-                            const colors = generateTagColor(year, randomSeed);
-                            const isActive = selectedFilter === year;
-                            return (
-                                <button
-                                    key={year}
-                                    onClick={() => handleFilterClick(year)}
-                                    className="px-3 py-1 rounded-full transition-all duration-200"
-                                    style={{
-                                        backgroundColor: isActive ? colors.hover : colors.bg,
-                                        color: isActive ? colors.hoverText : colors.text,
-                                        opacity: isActive ? 1 : 0.8,
-                                        boxShadow: isActive ? `0 2px 8px ${colors.hoverAlpha}` : 'none'
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        if (!isActive) {
-                                            e.currentTarget.style.backgroundColor = colors.hover;
-                                            e.currentTarget.style.color = colors.hoverText;
-                                        }
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        if (!isActive) {
-                                            e.currentTarget.style.backgroundColor = colors.bg;
-                                            e.currentTarget.style.color = colors.text;
-                                        }
-                                    }}
-                                >
-                                    {year}
-                                </button>
-                            );
-                        })}
-
-                        {/* Tag Filters */}
+                        {/* Tag group filters */}
                         {initialTags.map((tag: string) => {
                             const colors = tagColors[tag];
                             const isActive = selectedFilter === tag;

@@ -27,7 +27,7 @@ export default function AboutPage() {
                         {" "}on the side.{" "}
                         <a href="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/resumes/Yash_Bonde.pdf" target="_blank" rel="noopener noreferrer" className="underline">
                             Resume</a>. See code <a href="https://github.com/yashbonde" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>.
-                        Subscrible on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline">
+                        Follow on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline">
                             LinkedIn</a>, <a href="https://x.com/bondebhai" target="_blank" rel="noopener noreferrer" className="underline">
                             X</a>, <a href="https://www.youtube.com/@yash_bonde" target="_blank" rel="noopener noreferrer" className="underline">
                             YouTube</a>.
@@ -78,7 +78,7 @@ export default function AboutPage() {
                         {" "}on the side.{" "}
                         <a href="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/resumes/Yash_Bonde.pdf" target="_blank" rel="noopener noreferrer" className="underline">
                             Resume</a>. See code <a href="https://github.com/yashbonde" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>.
-                        Subscrible on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline">
+                        Follow on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline">
                             LinkedIn
                         </a>, <a href="https://x.com/bondebhai" target="_blank" rel="noopener noreferrer" className="underline">
                             X
