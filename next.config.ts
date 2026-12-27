@@ -48,6 +48,17 @@ const nextConfig: NextConfig = {
         destination: '/blogs/code-lattice-paper',
         permanent: true,
       },
+      // Images moved to R2; old addresses may still be linked from elsewhere.
+      {
+        source: '/pages/:image(code-lattice-cover\\.webp|constitution-cover\\.webp|barto-sutton-cover\\.webp|code-lattice-[\\w-]+\\.svg)',
+        destination: 'https://data.yashbonde.com/website/images/:image',
+        permanent: true,
+      },
+      {
+        source: '/pages/:folder(code-lattice|neural-automata)/:image',
+        destination: 'https://data.yashbonde.com/website/images/:folder/:image',
+        permanent: true,
+      },
     ];
   },
 };

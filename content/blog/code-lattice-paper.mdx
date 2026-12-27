@@ -1,7 +1,7 @@
 ---
 title: "Code Lattice: Traffic-Shaped Codebases Under Human Judgement"
 date: "2026-12-09"
-ogImage: /pages/code-lattice-cover.webp
+ogImage: https://data.yashbonde.com/website/images/code-lattice-cover.webp
 subtitle: A new name, and a new way to see, a codebase as a spatial structure of interfaces, data stores and algorithms wired together.
 tags:
 - Agent Engineering
@@ -291,14 +291,14 @@ references:
 **Index terms.** software visualization, self-adaptive systems, generative design, program comprehension, software evolution, observability, dependent types.
 
 <div className="size-l overflow-x-auto">
-<img src="/pages/code-lattice-fig-1.svg" alt="On the left, the lattice at one commit: API gateways and web servers form the interface, wired to an algorithm and a data store, with caprock over scopes and rules. Traffic flows into wide events and metrics, then to asynchronous AI analysis, then to an hourly loop that opens pull requests shown as view diffs. A human judges each change; accepted changes produce the next lattice." className="min-w-[640px]" />
+<img src="https://data.yashbonde.com/website/images/code-lattice-fig-1.svg" alt="On the left, the lattice at one commit: API gateways and web servers form the interface, wired to an algorithm and a data store, with caprock over scopes and rules. Traffic flows into wide events and metrics, then to asynchronous AI analysis, then to an hourly loop that opens pull requests shown as view diffs. A human judges each change; accepted changes produce the next lattice." className="min-w-[640px]" />
 </div>
 
 *Fig. 1. The Code Lattice at one commit (left) and the loop that reshapes it (right). Traffic loads the lattice; asynchronous AI tools turn wide events and metrics into proposals; the hourly loop opens pull requests shown as diffs in the views; a human accepts or rejects each one. Caprock is never moved by the loop.*
 
 ## I. Introduction
 
-![Around-Right: Tall: A leaning pile of blank sheets turning into solid blocks, with a small red-orange button on top](/pages/code-lattice/1-introduction.webp)
+![Around-Right: Tall: A leaning pile of blank sheets turning into solid blocks, with a small red-orange button on top](https://data.yashbonde.com/website/images/code-lattice/1-introduction.webp)
 
 A codebase is, for most teams, a dump of text. No one can say at a glance what code is being written, and the structure that gives it meaning has always lived in developers' heads. Naur called this the program's *theory*, held by its programmers and only partly carried by its text [1]. Brooks named the same difficulty *invisibility*: software has no natural geometry [2]. Both problems grow sharper now that AI systems write code faster than people can read it.
 
@@ -320,7 +320,7 @@ Code Lattice draws on seven lines of work. Each covers part of it; none combines
 
 ### A. Explorable and live programming
 
-![Around-Left: Tall: Seven different slabs threaded on one rod](/pages/code-lattice/2-related-work.webp)
+![Around-Left: Tall: Seven different slabs threaded on one rod](https://data.yashbonde.com/website/images/code-lattice/2-related-work.webp)
 
 Sutherland's Sketchpad joined direct manipulation with constraints that the system keeps satisfied [6]; it is the ancestor of both the lattice's views and its caprock. Licklider's man-computer symbiosis set out the division of labour used here: machines do the routine work, humans set goals and judge [7]. Kay's STEPS project rebuilt a personal-computing system in about 20,000 lines [8], evidence that much code is accidental and can be eroded. Morphic made directness and liveness design principles [9], and Edwards's schematic tables give a compact, diffable form for conditional rules [10]. Eve tried to make programming a matter of data and closed in 2018 [11]; its fate suggests that a new representation should sit above existing languages rather than replace them, which is why the lattice is language-agnostic. Moldable development argues that every system question deserves a cheap custom view [12], and Unison stores code as hashed syntax trees rather than text [13], which could give lattice nodes stable identities across commits. Tanimoto's liveness levels 5 and 6 describe environments that predict and run likely future programs [14], sketched concretely in *Liveness Becomes Entelechy* [15]. The lattice's loop sits at roughly level 6, but at architecture scale and predicting from production traffic, not a code corpus. Victor's *Magic Ink* argues that most software is for learning and should be designed as a graphic first [16]; his *Seeing Spaces* imagines rooms in which a system's internal state is laid out around its makers [17], a vision Dynamicland pursues physically [18].
 
@@ -367,7 +367,7 @@ The word *lattice* is also used elsewhere. Snelting and colleagues built concept
 
 ### A. Definition
 
-![Around-Right: Tall: An open tower of coloured cubes joined by rods, under a teal cap](/pages/code-lattice/3-the-code-lattice.webp)
+![Around-Right: Tall: An open tower of coloured cubes joined by rods, under a teal cap](https://data.yashbonde.com/website/images/code-lattice/3-the-code-lattice.webp)
 
 The Code Lattice is the internal structure of interfaces, data stores and algorithms. Wiring moves data from a store over an interface using algorithms, written in any language. It is a new name for the codebase because it is a new way to build and to see one. The same lattice could be implemented in C, which has no classes, or in Go, with its rich concurrency; the representation names neither modules nor files.
 
@@ -414,7 +414,7 @@ Proofs cover only Bend 2 code, which conflicts with a language-agnostic lattice.
 
 ### A. Physical cost
 
-![Around-Left: Tall: A worn rock spire under a wide teal cap, tiles falling from one side and new blocks growing at its foot](/pages/code-lattice/4-erosion-and-evolution.webp)
+![Around-Left: Tall: A worn rock spire under a wide teal cap, tiles falling from one side and new blocks growing at its foot](https://data.yashbonde.com/website/images/code-lattice/4-erosion-and-evolution.webp)
 
 The lattice is measured, not only drawn. Machine metrics come from a Grafana dashboard at both fine and coarse grain, and wide-event logs record for each request what it did and how long each part took. Because every event carries the commit ID of the lattice that served it, cost can be attributed to operations, tables and commits. A standard unit such as carbon per API call [53] turns "least electricity" into a number that can be compared across commits.
 
@@ -437,7 +437,7 @@ The proposal stops here, and says so. A human decides whether to accept or rejec
 Fieldday is a fictional multi-farm cloud application; every route, table, policy and request in it is synthetic. Eight separate apps (water desk, sensor cloud, herd book, milk room, harvest desk, grain store, machine shop and dispatch yard) each keep their own inbox and local worksheets. A manager starting her day at six must open several of them. The proposed lattice replaces the eight inboxes with one morning board and one cloud call per intent. Its views can be explored in the [interactive case study](/pages/code-lattice-fieldday.html).
 
 <div className="size-m overflow-x-auto">
-<img src="/pages/code-lattice-fig-2.svg" alt="Bar chart of Fieldday before and after: Operations 208 to 31; Tables 65 to 33; Columns 307 to 145; Foreign keys 80 to 48; API groups 8 to 6; Scopes 27 to 23; Facts 47 to 15; Logs 15 to 15; Maps 3 to 3" className="min-w-[520px]" />
+<img src="https://data.yashbonde.com/website/images/code-lattice-fig-2.svg" alt="Bar chart of Fieldday before and after: Operations 208 to 31; Tables 65 to 33; Columns 307 to 145; Foreign keys 80 to 48; API groups 8 to 6; Scopes 27 to 23; Facts 47 to 15; Logs 15 to 15; Maps 3 to 3" className="min-w-[520px]" />
 </div>
 
 *Fig. 2. Erosion in Fieldday. Operations fall from 208 to 31 and tables from 65 to 33, while every log and map survives unchanged: the caprock. Bars are scaled to each row's current value.*
@@ -463,7 +463,7 @@ Twelve requests from a working farm day test the caprock (Table II). Half are re
 | A crew login cannot acknowledge another farm’s alert | `resolve membership at the farm that owns the device` | Deny | Type |
 | One morning board for two farms | `restrict each feed to assigned farms before merging` | Allow | Law |
 
-![Around-Right: Tall: A narrow terraced farm with a water channel running down it and a grain silo on top](/pages/code-lattice/5-fieldday.webp)
+![Around-Right: Tall: A narrow terraced farm with a water channel running down it and a grain silo on top](https://data.yashbonde.com/website/images/code-lattice/5-fieldday.webp)
 
 The last column of Table II shows how each rule is held in Bend 2. Rules about quantities become *laws*; for example, a gateway replaying a batch must leave the store unchanged, the same shape as the idempotence law in Bend 2's documentation:
 
@@ -483,7 +483,7 @@ Rules about preconditions become *types*: a milk intake requires proof that the 
 [Toroid](https://github.com/yashbonde/toroid-kernel) is a small agent harness written in Go: a step loop, a gateway to any model, eight tools and a local trace store. Unlike Fieldday, nothing in this case is synthetic. Its lattice is read from Toroid's own trace store: 1,725 tool calls made by models over 31 sessions between 16 August and 10 September 2026. The full analysis can be explored in the [interactive case study](/pages/code-lattice-toroid.html).
 
 <div className="size-l overflow-x-auto">
-<img src="/pages/code-lattice-toroid-current.svg" alt="Current Toroid lattice, a sankey from intent to tool to component to resource. Most calls run through bash." className="min-w-[640px]" />
+<img src="https://data.yashbonde.com/website/images/code-lattice-toroid-current.svg" alt="Current Toroid lattice, a sankey from intent to tool to component to resource. Most calls run through bash." className="min-w-[640px]" />
 </div>
 
 *Fig. 3. Toroid's current lattice. Read left to right: what the model was trying to do, the tool it used, the part of Toroid that ran it, and what it touched.*
@@ -501,12 +501,12 @@ The traffic is concentrated. The `bash` tool carries 1,103 of the 1,725 calls (6
 | P5 | Caprock | Refuse writes outside the work directory | Absolute and `~/` paths pass through unchanged |
 
 <div className="size-l overflow-x-auto">
-<img src="/pages/code-lattice-toroid-proposed.svg" alt="Proposed Toroid lattice. Searches move from bash to a new search tool, file reads move to read, and multiedit folds into edit." className="min-w-[640px]" />
+<img src="https://data.yashbonde.com/website/images/code-lattice-toroid-proposed.svg" alt="Proposed Toroid lattice. Searches move from bash to a new search tool, file reads move to read, and multiedit folds into edit." className="min-w-[640px]" />
 </div>
 
 *Fig. 4. The proposed lattice, with P1 to P4 applied. The intents on the left and the resources on the right do not change; only the wiring in the middle does. Purple marks what moves.*
 
-![Around-Left: Tall: Eight rings threaded on a post, one far larger than the rest](/pages/code-lattice/6-toroid.webp)
+![Around-Left: Tall: Eight rings threaded on a post, one far larger than the rest](https://data.yashbonde.com/website/images/code-lattice/6-toroid.webp)
 
 Together the proposals would take Toroid from eight tools to seven and `bash` from 1,103 calls to 643. The five guards, the five store tables and the twenty event kinds stay as they are: they are Toroid's caprock. These effects are projections, which assume that each moved `bash` call becomes one call to the new tool. None of the proposals is implemented yet.
 
@@ -516,7 +516,7 @@ Together the proposals would take Toroid from eight tools to seven and `bash` fr
 
 ## VI. Discussion
 
-![Around-Right: Tall: A winding staircase with missing steps, a loose tile beside a gap and an open arch at the top](/pages/code-lattice/7-discussion.webp)
+![Around-Right: Tall: A winding staircase with missing steps, a loose tile beside a gap and an open arch at the top](https://data.yashbonde.com/website/images/code-lattice/7-discussion.webp)
 
 The Fieldday case study is synthetic by design. This is a theoretical proposal, and the example exists to show the representation and the scale of change, not to prove a result. Its counts are consistent with the registry it is built from, but erosion on a real system remains to be shown. Toroid goes one step further: its traffic is real, but its proposals are not yet implemented, so their effects are still projections.
 
@@ -531,7 +531,7 @@ Physical cost is described but not yet measured in either case study; Fieldday s
 
 ## VII. Conclusion
 
-![Around-Left: Tall: A whole butte under a teal cap, cut open to show a lattice of indigo cubes inside](/pages/code-lattice/8-conclusion.webp)
+![Around-Left: Tall: A whole butte under a teal cap, cut open to show a lattice of indigo cubes inside](https://data.yashbonde.com/website/images/code-lattice/8-conclusion.webp)
 
 A codebase is a structure under load. Traffic erodes the soft rock of intermediate state and redundant entry points, evolution grows what real use demands, and caprock holds the shape. The Code Lattice makes that structure visible as a spatial, language-agnostic model recorded at every commit, reshaped by an asynchronous AI loop and judged by people who never need to read the code. The synthetic Fieldday case shows the scale such erosion can reach and what survives it: logs, maps and permissions. Writing caprock as Bend 2 laws turns each proposed change into one that must carry its own proof. Measuring physical cost on a real system, proving Fieldday's laws in Bend 2, and defining when the loop should stop are the next steps.
 

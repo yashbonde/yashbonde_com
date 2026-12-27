@@ -31,10 +31,10 @@ type LandingBlogListProps = {
 // Rows shown as a full-width card, by section name or post slug. The background
 // comes from the picture; "contain" is for pictures drawn on plain white.
 const CARDS: Record<string, { image: string; background: string; dark?: boolean; contain?: boolean }> = {
-    "Code Lattice: New dimensions for coding": { image: "/pages/code-lattice-cover.webp", background: "#e9e7f8", contain: true },
-    "Neural Automata": { image: "/pages/neural-automata/arch-card.webp", background: "#e6efd3" },
-    "panchayati-raj": { image: "/pages/constitution-cover.webp", background: "#fbe3d6" },
-    "Barto Sutton": { image: "/pages/barto-sutton-cover.webp", background: "#1b0f12", dark: true },
+    "Code Lattice: New dimensions for coding": { image: "https://data.yashbonde.com/website/images/code-lattice-cover.webp", background: "#e9e7f8", contain: true },
+    "Neural Automata": { image: "https://data.yashbonde.com/website/images/neural-automata/arch-card.webp", background: "#e6efd3" },
+    "panchayati-raj": { image: "https://data.yashbonde.com/website/images/constitution-cover.webp", background: "#fbe3d6" },
+    "Barto Sutton": { image: "https://data.yashbonde.com/website/images/barto-sutton-cover.webp", background: "#1b0f12", dark: true },
 };
 
 // Sets --topic, which the dot, filter button and open section line all use.
@@ -159,7 +159,7 @@ function Card({ card, posts, topic, date, renderPostLink }: {
                 )}
             </div>
             <div className="card-picture" data-contain={card.contain}>
-                <Image src={card.image} alt="" fill sizes="(max-width: 639px) 90vw, 24rem" />
+                <Image src={card.image} alt="" fill unoptimized />
             </div>
         </div>
     );
