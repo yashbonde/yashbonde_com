@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useId, useMemo, useCallback, useRef, type CSSProperties, type ReactNode } from "react";
+import { Suspense, useState, useEffect, useId, useMemo, useCallback, useRef, type CSSProperties, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { groupColor, resolveFilter, rowKey, rowTopics } from "@/lib/tag-groups";
 import { EASE_OUT, prefersReducedMotion, useBrowserLayoutEffect } from "@/lib/motion";
@@ -250,10 +250,23 @@ function ArchiveSection({ name, posts, renderPostLink }: {
     );
 }
 
-export default function LandingBlogList({ initialPosts, initialTags }: LandingBlogListProps) {
-    const searchParams = useSearchParams();
+// Only the browser knows the filter in the URL, so the page is built with the full
+// list. That puts every link in the HTML, where search engines can read it.
+export default function LandingBlogList(props: LandingBlogListProps) {
+    return (
+        <Suspense fallback={<FilteredList {...props} param={null} />}>
+            <ListFromUrl {...props} />
+        </Suspense>
+    );
+}
+
+function ListFromUrl(props: LandingBlogListProps) {
+    return <FilteredList {...props} param={useSearchParams().get("tag")} />;
+}
+
+function FilteredList({ initialPosts, initialTags, param }: LandingBlogListProps & { param: string | null }) {
     // The URL holds the filter, so it clears when the URL goes back to "/".
-    const selectedFilter = resolveFilter(searchParams.get("tag"));
+    const selectedFilter = resolveFilter(param);
 
     const listRef = useRef<HTMLUListElement>(null);
     const before = useRef<{ height: number; spots: Map<string, { x: number; y: number }> } | null>(null);
@@ -310,7 +323,6 @@ export default function LandingBlogList({ initialPosts, initialTags }: LandingBl
 
     // Rewrite old links (a specific tag or a year) to the group they now map to.
     useEffect(() => {
-        const param = searchParams.get("tag");
         if (param && param !== selectedFilter) syncFilterToUrl(selectedFilter);
         // Only on first load.
         // eslint-disable-next-line react-hooks/exhaustive-deps

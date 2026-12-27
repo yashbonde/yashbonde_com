@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { getCombinedPosts } from "@/lib/posts";
 import { TAG_GROUPS, rowTopics } from "@/lib/tag-groups";
 import LandingBlogList from "@/components/LandingBlogList";
@@ -63,11 +63,7 @@ export default function HomeLayout({ children }: { children: ReactNode }) {
       </div>
 
       <HomeTabs
-        artifacts={
-          <Suspense>
-            <LandingBlogList initialPosts={posts} initialTags={tags} />
-          </Suspense>
-        }
+        artifacts={<LandingBlogList initialPosts={posts} initialTags={tags} />}
         work={<WorkHistory />}
       />
       {children}
