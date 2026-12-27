@@ -181,9 +181,6 @@ a:hover * {
   }
 
   html[data-leaving] .page-sheet { animation: sheet-out 280ms ease-in 340ms forwards; }
-
-  /* The minimap holds a copy of the page, which shouldn't replay it. */
-  .minimap-page * { animation: none !important; }
 }
 
 /* References with no URL, in the manner of Wikipedia's red links */
@@ -276,11 +273,11 @@ a:hover * {
   position: absolute;
   top: 0;
   left: 0;
-  transform-origin: 0 0;
+  display: block;
+  width: 100%;
   pointer-events: none;
+  will-change: transform;
 }
-
-.minimap-embed { background: #e5e7eb; }
 
 .minimap-slider {
   position: absolute;
@@ -290,6 +287,7 @@ a:hover * {
   background: rgba(0, 0, 0, 0.08);
   cursor: grab;
   transition: background 160ms ease;
+  will-change: transform;
 }
 
 .minimap:hover .minimap-slider { background: rgba(0, 0, 0, 0.14); }
