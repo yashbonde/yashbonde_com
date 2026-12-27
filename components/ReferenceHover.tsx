@@ -18,7 +18,8 @@ export default function ReferenceHover({ references }: ReferenceHoverProps) {
             const target = e.target as HTMLElement;
             if (target.tagName === 'A') {
                 const href = (target as HTMLAnchorElement).href;
-                const ref = references.find(r => r.url === href || (r.url && href.endsWith(r.url)));
+                const cited = target.dataset.ref ? references[Number(target.dataset.ref) - 1] : undefined;
+                const ref = cited ?? references.find(r => r.url === href || (r.url && href.endsWith(r.url)));
 
                 if (ref) {
                     if (hoverTimeout.current) clearTimeout(hoverTimeout.current);

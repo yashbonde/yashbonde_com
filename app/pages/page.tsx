@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts, UNLISTED_PAGES } from "@/lib/posts";
+import { monthYear } from "@/lib/dates";
 
 export const metadata: Metadata = {
     title: "Sitemap",
@@ -17,7 +18,7 @@ function EntryList({ entries }: { entries: Entry[] }) {
                 const external = e.href.startsWith("http");
                 return (
                     <li key={e.href} className="flex gap-4 items-baseline">
-                        <span className="font-mono text-xs text-gray-500 w-10 shrink-0">{e.date?.slice(0, 4) ?? ""}</span>
+                        <span className="font-mono text-xs text-gray-500 w-16 shrink-0">{monthYear(e.date)}</span>
                         <span>
                             <a
                                 href={e.href}
@@ -42,7 +43,7 @@ export default function SitemapPage() {
             href: p.url ?? `/blogs/${p.slug}`,
             title: p.frontMatter.title,
             date: p.frontMatter.date,
-            note: p.group,
+            note: p.subgroup ? `${p.group}: ${p.subgroup}` : p.group,
         }))
         .sort(byDate);
 
@@ -63,15 +64,19 @@ export default function SitemapPage() {
             <h2 className="archive-heading">Pages</h2>
             <ul className="space-y-2 mb-10">
                 <li><Link href="/" className="underline text-link hover:text-link-hover">Home</Link></li>
-                <li><Link href="/about" className="underline text-link hover:text-link-hover">About</Link></li>
+                <li><Link href="/about" className="underline text-link hover:text-link-hover">Work</Link></li>
                 <li><Link href="/apps" className="underline text-link hover:text-link-hover">Apps</Link></li>
                 <li><a href="/rss.xml" className="underline text-link hover:text-link-hover">RSS feed</a></li>
             </ul>
 
-            <h2 className="archive-heading">Other pages</h2>
-            <div className="mb-10">
-                <EntryList entries={other} />
-            </div>
+            {other.length > 0 && (
+                <>
+                    <h2 className="archive-heading">Other pages</h2>
+                    <div className="mb-10">
+                        <EntryList entries={other} />
+                    </div>
+                </>
+            )}
 
             <h2 className="archive-heading">Writing</h2>
             <EntryList entries={writing} />

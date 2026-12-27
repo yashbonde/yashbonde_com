@@ -43,6 +43,11 @@ const nextConfig: NextConfig = {
         destination: '/artha-bench-landing/index.html',
         permanent: false,
       },
+      {
+        source: '/pages/code-lattice-paper.html',
+        destination: '/blogs/code-lattice-paper',
+        permanent: true,
+      },
     ];
   },
 };

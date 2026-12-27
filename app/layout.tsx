@@ -1,26 +1,7 @@
 import type { Metadata } from "next";
-import { Newsreader, Roboto_Mono, Eczar } from "next/font/google";
-import Header from "../components/Header";
+import PageTransitions from "../components/PageTransitions";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
 import "./globals.css";
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const eczar = Eczar({
-  variable: "--font-eczar",
-  subsets: ["latin", "devanagari"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -47,16 +28,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${newsreader.variable} ${eczar.variable} ${robotoMono.variable} antialiased bg-canvas`}>
-        <div className="min-h-screen max-w-5xl mx-auto bg-paper px-6 py-10 md:px-12">
-          <div className="max-w-3xl mx-auto">
-            <Header />
-          </div>
-          <main className="flex flex-col gap-8">
-            {children}
-          </main>
-          {/* Footer intentionally removed */}
-        </div>
+      <body className="antialiased bg-canvas">
+        <PageTransitions />
+        {children}
       </body>
     </html>
   );

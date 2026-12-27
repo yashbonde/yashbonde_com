@@ -40,3 +40,6 @@ false/
 content/blog/automata/*
 .images/
 .gstack/
+
+# generated image samples and their prompts
+/image-studio/

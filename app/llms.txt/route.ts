@@ -28,6 +28,12 @@ export function GET() {
         }${tags ? ` (${tags})` : ""}`;
     };
 
+    const otherPages = UNLISTED_PAGES.length === 0 ? "" : `
+## Other pages
+
+${UNLISTED_PAGES.map((p) => `- [${p.title}](${SITE_URL}${p.url}) — ${p.date.slice(0, 4)}${p.description ? ` (${p.description})` : ""}`).join("\n")}
+`;
+
     const body = `# ${SITE_NAME}
 
 > Notes, essays and code by Yash Bonde — an AI researcher working on neural
@@ -43,11 +49,7 @@ export function GET() {
 ## Writing
 
 ${posts.map(line).join("\n")}
-
-## Other pages
-
-${UNLISTED_PAGES.map((p) => `- [${p.title}](${SITE_URL}${p.url}) — ${p.date.slice(0, 4)}${p.description ? ` (${p.description})` : ""}`).join("\n")}
-`;
+${otherPages}`;
 
     return new Response(body, {
         headers: { "Content-Type": "text/plain; charset=utf-8" },

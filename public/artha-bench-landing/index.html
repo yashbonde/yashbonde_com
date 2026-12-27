@@ -358,6 +358,18 @@
   </style>
 </head>
 <body>
+<!-- home-bar -->
+<style>
+.home-bar{all:initial;color-scheme:light;position:fixed;z-index:9999;inset:0 0 auto 0;box-sizing:border-box;height:40px;display:flex;align-items:center;padding:0 16px;background:light-dark(#fff,#161616);border-bottom:1px solid light-dark(#d1d5db,#333)}
+.home-bar a{all:unset;cursor:pointer;color:light-dark(#111,#eee);font:500 13px/40px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif}
+.home-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.home-bar a:focus-visible{outline:2px solid;outline-offset:-8px}
+html{padding-top:40px;scroll-padding-top:52px}
+.topbar{top:40px}
+@media print{.home-bar{display:none}html{padding-top:0}}
+</style>
+<nav class="home-bar" aria-label="Site"><a href="/">&larr; Back to yashbonde.com</a></nav>
+<!-- /home-bar -->
   <div class="shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Artha Bench home"><span class="brand-mark">अ</span><span>ARTHA//BENCH</span></a>

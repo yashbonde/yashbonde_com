@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" font-family="-apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, Arial, sans-serif" font-size="15">
+  <title>Fieldday before and after erosion</title>
+  <text x="0" y="18" font-weight="600" fill="#111214">Operations</text>
+  <rect x="120" y="4" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="4" width="74.5" height="18" rx="2" fill="#00629b"/>
+  <text x="720" y="18" text-anchor="end" fill="#111214">208 → <tspan font-weight="700">31</tspan></text>
+  <text x="0" y="46" font-weight="600" fill="#111214">Tables</text>
+  <rect x="120" y="32" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="32" width="253.8" height="18" rx="2" fill="#00629b"/>
+  <text x="720" y="46" text-anchor="end" fill="#111214">65 → <tspan font-weight="700">33</tspan></text>
+  <text x="0" y="74" font-weight="600" fill="#111214">Columns</text>
+  <rect x="120" y="60" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="60" width="236.2" height="18" rx="2" fill="#00629b"/>
+  <text x="720" y="74" text-anchor="end" fill="#111214">307 → <tspan font-weight="700">145</tspan></text>
+  <text x="0" y="102" font-weight="600" fill="#111214">Foreign keys</text>
+  <rect x="120" y="88" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="88" width="300.0" height="18" rx="2" fill="#00629b"/>
+  <text x="720" y="102" text-anchor="end" fill="#111214">80 → <tspan font-weight="700">48</tspan></text>
+  <text x="0" y="130" font-weight="600" fill="#111214">API groups</text>
+  <rect x="120" y="116" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="116" width="375.0" height="18" rx="2" fill="#00629b"/>
+  <text x="720" y="130" text-anchor="end" fill="#111214">8 → <tspan font-weight="700">6</tspan></text>
+  <text x="0" y="158" font-weight="600" fill="#111214">Scopes</text>
+  <rect x="120" y="144" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="144" width="425.9" height="18" rx="2" fill="#00629b"/>
+  <text x="720" y="158" text-anchor="end" fill="#111214">27 → <tspan font-weight="700">23</tspan></text>
+  <text x="0" y="186" font-weight="600" fill="#111214">Facts</text>
+  <rect x="120" y="172" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="172" width="159.6" height="18" rx="2" fill="#00629b"/>
+  <text x="720" y="186" text-anchor="end" fill="#111214">47 → <tspan font-weight="700">15</tspan></text>
+  <text x="0" y="214" font-weight="600" fill="#111214">Logs</text>
+  <rect x="120" y="200" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="200" width="500.0" height="18" rx="2" fill="#3b4250"/>
+  <text x="720" y="214" text-anchor="end" fill="#111214">15 → <tspan font-weight="700">15</tspan></text>
+  <text x="0" y="242" font-weight="600" fill="#111214">Maps</text>
+  <rect x="120" y="228" width="500" height="18" rx="2" fill="#d6d8db"/>
+  <rect x="120" y="228" width="500.0" height="18" rx="2" fill="#3b4250"/>
+  <text x="720" y="242" text-anchor="end" fill="#111214">3 → <tspan font-weight="700">3</tspan></text>
+  <rect x="0" y="276" width="14" height="10" rx="2" fill="#d6d8db"/><text x="20" y="286" font-size="14" fill="#55595f">Current</text>
+  <rect x="95" y="276" width="14" height="10" rx="2" fill="#00629b"/><text x="115" y="286" font-size="14" fill="#55595f">Proposed, eroded</text>
+  <rect x="255" y="276" width="14" height="10" rx="2" fill="#3b4250"/><text x="275" y="286" font-size="14" fill="#55595f">Proposed, unchanged</text>
+</svg>

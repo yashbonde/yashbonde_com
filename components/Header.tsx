@@ -7,7 +7,7 @@ export default function Header() {
                 <Link className="transition-transform duration-200" href="/" prefetch={false}>Yash Bonde</Link>
             </div>
             <nav className="flex items-center gap-3 text-sm font-sans">
-                <Link className="transition-transform duration-200" href="/about" prefetch={false}>Work Profile</Link>
+                <Link className="transition-transform duration-200" href="/about" prefetch={false}>Work</Link>
             </nav>
         </header >
     );

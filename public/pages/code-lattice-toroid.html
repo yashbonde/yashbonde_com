@@ -91,10 +91,21 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px;color:v
 </style>
 </head>
 <body>
+<!-- home-bar -->
+<style>
+.home-bar{all:initial;color-scheme:inherit;position:fixed;z-index:9999;inset:0 0 auto 0;box-sizing:border-box;height:40px;display:flex;align-items:center;padding:0 16px;background:light-dark(#fff,#161616);border-bottom:1px solid light-dark(#d1d5db,#333)}
+.home-bar a{all:unset;cursor:pointer;color:light-dark(#111,#eee);font:500 13px/40px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif}
+.home-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.home-bar a:focus-visible{outline:2px solid;outline-offset:-8px}
+html{padding-top:40px;scroll-padding-top:52px}
+@media print{.home-bar{display:none}html{padding-top:0}}
+</style>
+<nav class="home-bar" aria-label="Site"><a href="/">&larr; Back to yashbonde.com</a></nav>
+<!-- /home-bar -->
 <main>
 <div class="eyebrow">Toroid · agent harness · real traffic</div>
 <h1>Code Lattice for Toroid</h1>
-<p class="byline">Case study for the <a href="/pages/code-lattice-paper.html">Code Lattice paper</a> · <a class="me" href="https://yashbonde.com">Yash Bonde</a> · <a href="https://github.com/yashbonde">GitHub</a> · <a href="https://in.linkedin.com/in/yash-bonde">LinkedIn</a></p>
+<p class="byline">Case study for the <a href="/blogs/code-lattice-paper">Code Lattice paper</a> · <a class="me" href="https://yashbonde.com">Yash Bonde</a> · <a href="https://github.com/yashbonde">GitHub</a> · <a href="https://in.linkedin.com/in/yash-bonde">LinkedIn</a></p>
 
 <p class="lede"><a href="https://github.com/yashbonde/toroid-kernel">Toroid</a> is a small agent harness written in Go: a step loop, a gateway to any model, eight tools and a local trace store. This page reads Toroid's own traffic, every tool call its models made, and turns it into five proposed changes to the harness. Unlike the <a href="/pages/code-lattice-fieldday.html">Fieldday</a> case study, nothing here is synthetic.</p>
 <div class="kpis" id="kpis"></div>
@@ -139,7 +150,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px;color:v
 <p class="lede">Situations from the traces, or ones the code is written to refuse. The last column shows what changes if the proposals are accepted.</p>
 <div class="scroll"><table class="t stack" id="cases"><thead><tr><th>Situation</th><th>Rule today</th><th>Today</th><th class="n">Seen</th><th>After the proposals</th></tr></thead><tbody></tbody></table></div>
 
-<footer>Data: <code>~/.toroid/sql.db</code> on the author's machine, 31 sessions with tool calls, 16 Aug – 10 Sep 2026; only counts and timings are published, no prompts, file contents or command text. Code: Toroid at commit <code>b5dbdea</code>. Back to the <a href="/pages/code-lattice-paper.html">Code Lattice paper</a>.</footer>
+<footer>Data: <code>~/.toroid/sql.db</code> on the author's machine, 31 sessions with tool calls, 16 Aug – 10 Sep 2026; only counts and timings are published, no prompts, file contents or command text. Code: Toroid at commit <code>b5dbdea</code>. Back to the <a href="/blogs/code-lattice-paper">Code Lattice paper</a>.</footer>
 </main>
 
 <script src="/pages/vendor/d3.v7.9.0.min.js"></script>

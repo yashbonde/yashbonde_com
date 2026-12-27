@@ -1,0 +1,538 @@
+---
+title: "Code Lattice: Traffic-Shaped Codebases Under Human Judgement"
+date: "2026-12-09"
+ogImage: /pages/code-lattice-cover.webp
+subtitle: A new name, and a new way to see, a codebase as a spatial structure of interfaces, data stores and algorithms wired together.
+tags:
+- Agent Engineering
+references:
+- title: "Programming as theory building"
+  url: "https://ingenieria-de-software-i.github.io/assets/bibliografia/programming-as-theory-building.pdf"
+  author: "P. Naur"
+  year: 1985
+  source: "Microprocessing and Microprogramming, vol. 15, no. 5, pp. 253–261, 1985"
+- title: "No silver bullet: Essence and accidents of software engineering"
+  url: "https://doi.org/10.1109/MC.1987.1663532"
+  author: "F. P. Brooks"
+  year: 1987
+  source: "IEEE Computer, vol. 20, no. 4, pp. 10–19, 1987"
+- title: "The future of programming"
+  url: "https://worrydream.com/dbx/"
+  author: "B. Victor"
+  year: 2013
+  source: "talk, DBX Conf., San Francisco, CA, USA, Jul. 2013"
+- title: "Preserve and obstacle geometry"
+  url: "https://help.autodesk.com/cloudhelp/ENU/Fusion-GenerativeDesign/files/GD-OTHER-OBSTACLE.htm"
+  author: "Autodesk"
+  source: "Fusion Generative Design documentation"
+- title: "Up and down the ladder of abstraction"
+  url: "https://worrydream.com/LadderOfAbstraction/"
+  author: "B. Victor"
+  year: 2011
+  source: "interactive essay, Oct. 2011"
+- title: "Sketchpad: A man-machine graphical communication system"
+  url: "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-574.pdf"
+  author: "I. E. Sutherland"
+  year: 1963
+  source: "Ph.D. dissertation, MIT, Cambridge, MA, USA, 1963"
+- title: "Man-computer symbiosis"
+  url: "https://groups.csail.mit.edu/medg/people/psz/Licklider.html"
+  author: "J. C. R. Licklider"
+  year: 1960
+  source: "IRE Trans. Human Factors Electron., vol. HFE-1, pp. 4–11, 1960"
+- title: "STEPS toward the reinvention of programming"
+  url: "https://archive.rickardlindberg.me/writing/alan-kay-notes/tr2007008_steps.pdf"
+  author: "A. Kay et al."
+  year: 2007
+  source: "Viewpoints Research Institute, Tech. Rep. TR-2007-008, 2007"
+- title: "Directness and liveness in the Morphic user interface construction environment"
+  url: "https://bibliography.selflanguage.org/directness.html"
+  author: "J. H. Maloney and R. B. Smith"
+  year: 1995
+  source: "in Proc. UIST, 1995"
+- title: "No ifs, ands, or buts: Uncovering the simplicity of conditionals"
+  url: "https://doi.org/10.1145/1297027.1297075"
+  author: "J. Edwards"
+  year: 2007
+  source: "in Proc. OOPSLA Onward!, 2007"
+- title: "Two years of Eve"
+  url: "https://chris-granger.com/2016/07/21/two-years-of-eve/"
+  author: "C. Granger"
+  year: 2016
+  source: "blog post, Jul. 2016"
+- title: "Towards moldable development tools"
+  url: "https://scg.unibe.ch/archive/papers/Chis15d-TowardsMoldableDevelopmentTools.pdf"
+  author: "A. Chiş, T. Gîrba, O. Nierstrasz et al."
+  year: 2015
+  source: "in Proc. PLATEAU, 2015"
+- title: "The big idea"
+  url: "https://www.unison-lang.org/docs/the-big-idea/"
+  author: "Unison Computing"
+  source: "Unison documentation"
+- title: "A perspective on the evolution of live programming"
+  url: "https://homes.cs.washington.edu/~tanimoto/site/wp-content/uploads/2024/10/LiveProgramming2013.pdf"
+  author: "S. L. Tanimoto"
+  year: 2013
+  source: "in Proc. 1st Int. Workshop Live Programming (LIVE), ICSE, 2013"
+- title: "Liveness becomes entelechy: A scheme for L6"
+  url: "https://homes.cs.washington.edu/~tanimoto/site/wp-content/uploads/2024/10/Liveness-becomes-Entelech.pdf"
+  author: "L. Church, E. Söderberg, G. Bracha, and S. Tanimoto"
+  year: 2016
+  source: "c. 2016"
+- title: "Magic ink: Information software and the graphical interface"
+  url: "https://worrydream.com/MagicInk/"
+  author: "B. Victor"
+  year: 2006
+  source: "essay, 2006"
+- title: "Seeing spaces"
+  url: "https://dynamicland.org/archive/2014/Seeing_Spaces"
+  author: "B. Victor"
+  year: 2014
+  source: "talk, 2014"
+- title: "Dynamicland"
+  url: "https://dynamicland.org/2024/Intro/"
+  author: "Dynamicland Foundation"
+  year: 2024
+  source: "2024"
+- title: "A city is not a tree"
+  url: "https://www.patternlanguage.com/archive/cityisnotatree.html"
+  author: "C. Alexander"
+  year: 1965
+  source: "Architectural Forum, vol. 122, no. 1–2, 1965"
+- title: "Programs, life cycles, and laws of software evolution"
+  url: "https://ieeexplore.ieee.org/document/1456074"
+  author: "M. M. Lehman"
+  year: 1980
+  source: "Proc. IEEE, vol. 68, no. 9, pp. 1060–1076, 1980"
+- title: "On the criteria to be used in decomposing systems into modules"
+  url: "https://www.cse.sc.edu/~mgv/csce590f20/ParnasCriteria.pdf"
+  author: "D. L. Parnas"
+  year: 1972
+  source: "Commun. ACM, vol. 15, no. 12, pp. 1053–1058, 1972"
+- title: "How Buildings Learn: What Happens After They're Built"
+  url: "https://en.wikipedia.org/wiki/How_Buildings_Learn"
+  author: "S. Brand"
+  year: 1994
+  source: "New York, NY, USA: Viking, 1994"
+- title: "Big ball of mud"
+  url: "https://www.laputan.org/mud/mud.html"
+  author: "B. Foote and J. Yoder"
+  year: 1997
+  source: "in Proc. PLoP, 1997"
+- title: "Foundations for the study of software architecture"
+  url: "https://doi.org/10.1145/141874.141884"
+  author: "D. E. Perry and A. L. Wolf"
+  year: 1992
+  source: "ACM SIGSOFT Softw. Eng. Notes, vol. 17, no. 4, pp. 40–52, 1992"
+- title: "Design Rules: The Power of Modularity"
+  url: "https://ideas.repec.org/b/mtp/titles/0262024667.html"
+  author: "C. Y. Baldwin and K. B. Clark"
+  year: 2000
+  source: "Cambridge, MA, USA: MIT Press, 2000"
+- title: "Seesoft: A tool for visualizing line oriented software statistics"
+  url: "https://doi.org/10.1109/32.177365"
+  author: "S. G. Eick, J. L. Steffen, and E. E. Sumner"
+  year: 1992
+  source: "IEEE Trans. Softw. Eng., vol. 18, no. 11, 1992"
+- title: "Visualizing software systems as cities"
+  url: "https://www.si.usi.ch/assets/publications/conf/vissoft/vissoft2007/WettelL07.pdf"
+  author: "R. Wettel and M. Lanza"
+  year: 2007
+  source: "in Proc. VISSOFT, 2007"
+- title: "Consistent layout for thematic software maps"
+  url: "https://scg.unibe.ch/assets/archive/papers/Kuhn08bSoftwareMap.pdf"
+  author: "A. Kuhn, P. Loretan, and O. Nierstrasz"
+  year: 2008
+  source: "in Proc. WCRE, 2008"
+- title: "Using dependency models to manage complex software architecture"
+  url: "https://groups.csail.mit.edu/sdg/pubs/2005/oopsla05-dsm.pdf"
+  author: "N. Sangal, E. Jordan, V. Sinha, and D. Jackson"
+  year: 2005
+  source: "in Proc. OOPSLA, 2005"
+- title: "Semiology of Graphics: Diagrams, Networks, Maps"
+  url: "https://www.esri.com/content/dam/esrisites/en-us/esri-press/book-pages/toc/semiology-graphics-diagrams-networks-maps.pdf"
+  author: "J. Bertin"
+  year: 2010
+  source: "Redlands, CA, USA: Esri Press, 2010 (orig. 1967)"
+- title: "The Grammar of Graphics"
+  url: "https://doi.org/10.1007/0-387-28695-0"
+  author: "L. Wilkinson"
+  year: 2005
+  source: "2nd ed. New York, NY, USA: Springer, 2005"
+- title: "D3: Data-driven documents"
+  url: "https://idl.uw.edu/papers/d3"
+  author: "M. Bostock, V. Ogievetsky, and J. Heer"
+  year: 2011
+  source: "IEEE Trans. Vis. Comput. Graphics, vol. 17, no. 12, pp. 2301–2309, 2011"
+- title: "The C4 model for visualising software architecture"
+  url: "https://c4model.com/"
+  author: "S. Brown"
+- title: "The vision of autonomic computing"
+  url: "https://jmvidal.cse.sc.edu/lib/kephart03a.html"
+  author: "J. O. Kephart and D. M. Chess"
+  year: 2003
+  source: "IEEE Computer, vol. 36, no. 1, pp. 41–50, 2003"
+- title: "Models@run.time"
+  url: "https://doi.org/10.1109/MC.2009.326"
+  author: "G. Blair, N. Bencomo, and R. B. France"
+  year: 2009
+  source: "IEEE Computer, vol. 42, no. 10, pp. 22–27, 2009"
+- title: "Rainbow: Architecture-based self-adaptation with reusable infrastructure"
+  url: "https://www.cs.cmu.edu/~able/publications/computer04/"
+  author: "D. Garlan, S.-W. Cheng, A.-C. Huang, B. Schmerl, and P. Steenkiste"
+  year: 2004
+  source: "IEEE Computer, vol. 37, no. 10, pp. 46–54, 2004"
+- title: "Dead code removal at Meta: Automatically deleting millions of lines of code and petabytes of deprecated data"
+  url: "https://doi.org/10.1145/3611643.3613871"
+  author: "W. Shackleton, A. Pincombe, and K. Cohn-Gordon"
+  year: 2023
+  source: "in Proc. ESEC/FSE Industry Track, 2023"
+- title: "Sensenmann: Code deletion at scale"
+  url: "https://testing.googleblog.com/2023/04/sensenmann-code-deletion-at-scale.html"
+  author: "P. Norman"
+  year: 2023
+  source: "Google Testing Blog, Apr. 2023"
+- title: "Genetic improvement of software: A comprehensive survey"
+  url: "https://doi.org/10.1109/TEVC.2017.2693219"
+  author: "J. Petke, S. O. Haraldsson, M. Harman, W. B. Langdon, D. R. White, and J. R. Woodward"
+  year: 2018
+  source: "IEEE Trans. Evol. Comput., vol. 22, no. 3, pp. 415–432, 2018"
+- title: "Stochastic superoptimization"
+  url: "https://arxiv.org/abs/1211.0557"
+  author: "E. Schkufza, R. Sharma, and A. Aiken"
+  year: 2013
+  source: "in Proc. ASPLOS, 2013"
+- title: "AlphaEvolve: A coding agent for scientific and algorithmic discovery"
+  url: "https://arxiv.org/abs/2506.13131"
+  author: "A. Novikov et al."
+  year: 2025
+  source: "arXiv:2506.13131, 2025"
+- title: "autoresearch"
+  url: "https://github.com/karpathy/autoresearch"
+  author: "A. Karpathy"
+  year: 2026
+  source: "GitHub repository, Mar. 2026"
+- title: "Dynamically discovering likely program invariants to support program evolution"
+  url: "https://homes.cs.washington.edu/~mernst/pubs/invariants-tse2001-abstract.html"
+  author: "M. D. Ernst, J. Cockrell, W. G. Griswold, and D. Notkin"
+  year: 2001
+  source: "IEEE Trans. Softw. Eng., vol. 27, no. 2, pp. 99–123, 2001"
+- title: "Process Mining: Data Science in Action"
+  url: "https://link.springer.com/978-3-662-49850-7"
+  author: "W. M. P. van der Aalst"
+  year: 2016
+  source: "2nd ed. Berlin, Germany: Springer, 2016"
+- title: "Generating optimal topologies in structural design using a homogenization method"
+  url: "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/27079/0000070.pdf?sequence=1"
+  author: "M. P. Bendsøe and N. Kikuchi"
+  year: 1988
+  source: "Comput. Methods Appl. Mech. Eng., vol. 71, pp. 197–224, 1988"
+- title: "Skeletal structural adaptations to mechanical usage (SATMU): 1. Redefining Wolff's law"
+  url: "https://pubmed.ncbi.nlm.nih.gov/2184695/"
+  author: "H. M. Frost"
+  year: 1990
+  source: "Anat. Rec., vol. 226, no. 4, pp. 403–413, 1990"
+- title: "Rules for biologically inspired adaptive network design"
+  url: "https://pubmed.ncbi.nlm.nih.gov/20093467/"
+  author: "A. Tero et al."
+  year: 2010
+  source: "Science, vol. 327, no. 5964, pp. 439–442, 2010"
+- title: "Modelling the evolution of human trail systems"
+  url: "https://ar5iv.labs.arxiv.org/html/cond-mat/9805158"
+  author: "D. Helbing, J. Keltsch, and P. Molnár"
+  year: 1997
+  source: "Nature, vol. 388, pp. 47–50, 1997"
+- title: "Differential erosion"
+  url: "https://www.nps.gov/places/differential-erosion.htm"
+  author: "U.S. National Park Service"
+- title: "Is it time to version observability? (Signs point to yes)"
+  url: "https://charity.wtf/p/is-it-time-to-version-observability-signs-point-to-yes"
+  author: "C. Majors"
+  year: 2024
+  source: "charity.wtf, Aug. 2024"
+- title: "Dapper, a large-scale distributed systems tracing infrastructure"
+  url: "https://research.google.com/archive/papers/dapper-2010-1.pdf"
+  author: "B. H. Sigelman et al."
+  year: 2010
+  source: "Google, Tech. Rep. dapper-2010-1, 2010"
+- title: "The flame graph"
+  url: "https://queue.acm.org/detail.cfm?id=2927301"
+  author: "B. Gregg"
+  year: 2016
+  source: "Commun. ACM, vol. 59, no. 6, pp. 48–57, 2016"
+- title: "Software Carbon Intensity (SCI) Specification"
+  url: "https://greensoftware.foundation/standards/sci/"
+  year: 2024
+  source: "ISO/IEC 21031:2024"
+- title: "Concept analysis: A new framework for program understanding"
+  url: "https://www.cs.purdue.edu/homes/xyzhang/fall07/Papers/p1-snelting.pdf"
+  author: "G. Snelting"
+  year: 1998
+  source: "in Proc. PASTE, 1998"
+- title: "A unified approach to global program optimization"
+  url: "https://doi.org/10.1145/512927.512945"
+  author: "G. A. Kildall"
+  year: 1973
+  source: "in Proc. POPL, 1973"
+- title: "Bend 2"
+  url: "https://bend-lang.com"
+  author: "V. Taelin and HigherOrderCO"
+  year: 2026
+  source: "programming language, Sep. 2026"
+- title: "Bend 2: GPU, dependent types and proofs in one language"
+  url: "https://www.oflight.co.jp/en/columns/bend2-gpu-dependent-types-proofs-2026"
+  author: "Oflight"
+  year: 2026
+  source: "Sep. 2026"
+---
+
+**Abstract.** Codebases are kept as text, and their structure lives in developers' heads. Now that AI writes code faster than people can read it, that gap widens. This paper proposes the **Code Lattice**: a new name, and a new way to see, a codebase as a spatial structure of interfaces, data stores and algorithms wired together, recorded once per commit and shown only through views, never as code. Production traffic, measured through wide-event logs and machine metrics, drives two kinds of change: **erosion**, which removes what traffic no longer needs, and **evolution**, which grows what it does. An asynchronous AI loop proposes both as pull requests whose diffs appear in the views. **Caprock**, the scopes and domain rules a human places, holds the shape, as resistant rock leaves mesas and buttes when softer layers wear away. Caprock can be written as Bend 2 laws, so every proposed change must carry a machine-checked proof that the rules still hold. Every acceptance, trade-off and halt is left to human judgement. A synthetic multi-farm case study shrinks 208 operations to 31 and 65 tables to 33, while every log, map and nearly every permission survives.
+
+**Index terms.** software visualization, self-adaptive systems, generative design, program comprehension, software evolution, observability, dependent types.
+
+<div className="size-l overflow-x-auto">
+<img src="/pages/code-lattice-fig-1.svg" alt="On the left, the lattice at one commit: API gateways and web servers form the interface, wired to an algorithm and a data store, with caprock over scopes and rules. Traffic flows into wide events and metrics, then to asynchronous AI analysis, then to an hourly loop that opens pull requests shown as view diffs. A human judges each change; accepted changes produce the next lattice." className="min-w-[640px]" />
+</div>
+
+*Fig. 1. The Code Lattice at one commit (left) and the loop that reshapes it (right). Traffic loads the lattice; asynchronous AI tools turn wide events and metrics into proposals; the hourly loop opens pull requests shown as diffs in the views; a human accepts or rejects each one. Caprock is never moved by the loop.*
+
+## I. Introduction
+
+![Around-Right: Tall: A leaning pile of blank sheets turning into solid blocks, with a small red-orange button on top](/pages/code-lattice/1-introduction.webp)
+
+A codebase is, for most teams, a dump of text. No one can say at a glance what code is being written, and the structure that gives it meaning has always lived in developers' heads. Naur called this the program's *theory*, held by its programmers and only partly carried by its text [1]. Brooks named the same difficulty *invisibility*: software has no natural geometry [2]. Both problems grow sharper now that AI systems write code faster than people can read it.
+
+Yet people understand things easily when they are tangible objects. Objects take space and have colour, size and other attributes. A small but critical authentication module should look like a small red button, not one more file in a folder. Bret Victor's *The Future of Programming* lists ideas from the 1960s and 1970s that programming abandoned: direct manipulation of data, goals and constraints instead of procedures, spatial representations instead of text, and concurrency instead of sequence [3]. Autodesk's generative design shows what the second of these looks like in practice: an engineer states loads, constraints and regions to preserve, and a solver proposes the form [4]. Victor's ladder of abstraction, moving between single concrete cases and whole systems, shapes the views proposed here [5].
+
+This paper treats a codebase the same way. It also treats software as a physical machine. A product is, in the end, a machine running on cloud boxes; real traffic has real consequences on disk, CPU and electricity. Good code honours customer requirements while consuming the least electricity, and that cost should be visible to everyone, not only to the engineers who read profiles.
+
+The contributions are:
+
+1. The **Code Lattice**: a language-agnostic, spatial representation of a codebase as interfaces, data stores and algorithms wired together, recorded once per commit and seen only through views.
+2. A **grammar of views** drawn from the d3 tradition, from data-flow sankeys and cross-sections to flame graphs and streamgraphs of change.
+3. **Caprock**: scopes and domain rules, written as evidence → rule → decision, that hold the structure while everything else may change, and a way to make caprock provable with Bend 2 laws and types.
+4. A model of change in two directions, **erosion** and **evolution**, driven by production traffic through an asynchronous AI loop, with **human judgement** as an explicit boundary.
+5. A synthetic **case study**, Fieldday, that shows the representation and the scale of erosion on a multi-farm application, and a second, **Toroid**, that reads the lattice of an agent harness from its real traffic.
+
+## II. Related Work
+
+Code Lattice draws on seven lines of work. Each covers part of it; none combines them. A fuller annotated survey of about 150 sources accompanies this paper [as a separate document](/pages/code-lattice-related-work.html).
+
+### A. Explorable and live programming
+
+![Around-Left: Tall: Seven different slabs threaded on one rod](/pages/code-lattice/2-related-work.webp)
+
+Sutherland's Sketchpad joined direct manipulation with constraints that the system keeps satisfied [6]; it is the ancestor of both the lattice's views and its caprock. Licklider's man-computer symbiosis set out the division of labour used here: machines do the routine work, humans set goals and judge [7]. Kay's STEPS project rebuilt a personal-computing system in about 20,000 lines [8], evidence that much code is accidental and can be eroded. Morphic made directness and liveness design principles [9], and Edwards's schematic tables give a compact, diffable form for conditional rules [10]. Eve tried to make programming a matter of data and closed in 2018 [11]; its fate suggests that a new representation should sit above existing languages rather than replace them, which is why the lattice is language-agnostic. Moldable development argues that every system question deserves a cheap custom view [12], and Unison stores code as hashed syntax trees rather than text [13], which could give lattice nodes stable identities across commits. Tanimoto's liveness levels 5 and 6 describe environments that predict and run likely future programs [14], sketched concretely in *Liveness Becomes Entelechy* [15]. The lattice's loop sits at roughly level 6, but at architecture scale and predicting from production traffic, not a code corpus. Victor's *Magic Ink* argues that most software is for learning and should be designed as a graphic first [16]; his *Seeing Spaces* imagines rooms in which a system's internal state is laid out around its makers [17], a vision Dynamicland pursues physically [18].
+
+### B. Code as theory, and how systems age
+
+The name has a direct origin. Alexander's *A City Is Not a Tree* argues that living structures overlap like semilattices while designers impose trees [19]. A codebase is the same: one operation belongs to several scopes, tables and flows at once, while folders and modules flatten it into a tree. Lehman's laws say that real-world programs must keep changing and grow more complex unless work is done to reduce it [20]; erosion automates that work. Parnas's information hiding asks which decisions are likely to change [21]; caprock answers the opposite question. Brand's shearing layers describe buildings whose parts change at different rates [22], and Foote and Yoder carried the idea into software [23]: caprock is the slow layer. Two cautions apply. Perry and Wolf use *architectural erosion* to mean degradation [24], the opposite of the beneficial erosion meant here. Baldwin and Clark's *design rules*, stable decisions that let modules evolve independently, are the closest economic analogue of caprock [25].
+
+### C. Software visualization and the grammar of graphics
+
+Software has been drawn as coloured lines [26], cities [27], stable maps [28] and dependency matrices [29]. These views come from static source, are read-only, and drift from the running system. The lattice's views instead come from traffic and cost and are diffed per pull request. Bertin's visual variables and reorderable matrices [30] and Wilkinson's grammar of graphics [31] suggest specifying views by composition rather than by hand. D3 binds data to marks through *enter*, *update* and *exit* [32], which map directly onto evolution, refactoring and erosion, so a change can be animated in the very views a reviewer reads. Hand-drawn architecture models such as C4 [33] sit at the other extreme: clear, but maintained by hand and soon out of date.
+
+### D. Self-adaptive and autonomic systems
+
+The hourly loop resembles the monitor–analyse–plan–execute loop of autonomic computing [34], and the lattice is a models<span>@</span>run.time artefact: a design model causally connected to the running system [35]. Rainbow checks constraints over an architecture model and adapts when they are violated [36], the nearest precedent for caprock over an architecture. The difference is direction and authority: these systems change runtime configuration and aim to keep humans out, while the lattice changes the design itself and sends every change through a person.
+
+### E. Search-based change
+
+The strongest prior art for erosion is industrial. Meta's SCARF combines compiler dependency graphs with runtime usage, opens deletion requests daily, and also removes dead tables [37]; Google's Sensenmann does the same for binaries and libraries [38]. Both only delete, have no spatial view, and protect nothing beyond tests. Genetic improvement searches for faster or leaner variants of existing code while tests hold behaviour [39]; stochastic superoptimisation finds the smallest or fastest equivalent program [40]; AlphaEvolve pairs a language model with an automated evaluator [41]. Karpathy's *autoresearch* is the direct template for the loop: an agent edits, runs a fixed-budget evaluation and keeps or discards the change [42]. On the rule side, Daikon discovers likely invariants from execution traces [43] and process mining recovers process models from event logs [44]; both are precedents for mining caprock candidates from traffic.
+
+### F. Generative design and morphogenesis
+
+Topology optimisation distributes material to carry loads within a volume budget [45]; in software terms the loads are traffic and the budget is the count of operations and tables. Generative design's preserve and obstacle regions [4] are the CAD analogue of caprock. Biology supplies the dynamics. Frost's mechanostat removes bone below one strain threshold and adds it above another, with a dead band between that prevents churn [46]. Slime-mould networks thicken tubes that carry flow and let idle ones decay [47], and pedestrian trails reinforce used paths while unused ones fade [48]. The caprock metaphor itself comes from differential erosion, in which a resistant layer protects softer rock and leaves mesas and buttes [49].
+
+### G. Observability and physical cost
+
+Observability 2.0 keeps one wide, structured event per request and derives metrics and traces from it at read time [50]; distributed tracing supplies the edges between services [51], and flame graphs show where time goes [52]. The Software Carbon Intensity specification defines emissions per functional unit, such as per API call [53], a standard measure for the lattice's cost. What these tools lack is a projection onto design structure and any proposal for change.
+
+### H. Positioning
+
+**Table I.** What each line of work lacks, and what Code Lattice adds
+
+| Line of work | Lacks | Code Lattice adds |
+| --- | --- | --- |
+| Live and moldable programming | Works on expressions, objects or a new language | A language-agnostic model of a deployed system |
+| Software visualization | Static, from source, read-only | Views from traffic and cost, diffed per PR |
+| Self-adaptive systems | Changes configuration; removes humans | Changes design; humans judge every change |
+| Search-based change | Deletion only, or below architecture; tests are the only protection | Erosion and evolution at architecture level, held by caprock |
+| Generative design | Never applied to software architecture | Loads, budgets and preserve regions for codebases |
+| Observability | Not projected onto structure; proposes nothing | Wide events keyed to commits that drive structural change |
+
+The word *lattice* is also used elsewhere. Snelting and colleagues built concept lattices over code to find modules [54], and Kildall's dataflow analysis is a lattice in the order-theoretic sense [55]; Lattix is a commercial dependency-matrix tool [29]. Code Lattice is a structural and spatial representation, not an analysis lattice, though concept analysis over operations, tables and scopes could propose erosion merges.
+
+## III. The Code Lattice
+
+### A. Definition
+
+![Around-Right: Tall: An open tower of coloured cubes joined by rods, under a teal cap](/pages/code-lattice/3-the-code-lattice.webp)
+
+The Code Lattice is the internal structure of interfaces, data stores and algorithms. Wiring moves data from a store over an interface using algorithms, written in any language. It is a new name for the codebase because it is a new way to build and to see one. The same lattice could be implemented in C, which has no classes, or in Go, with its rich concurrency; the representation names neither modules nor files.
+
+Each lattice is the state of the codebase at one commit, so a lattice is identified by its commit ID, and every wide event carries that ID. History is a sequence of lattices, and a change is a diff between two of them. Following Alexander, the structure is a semilattice: an operation may belong to several scopes, tables and flows at once, and the representation keeps those overlaps rather than forcing a tree.
+
+The user never sees code. That is the central design choice. A person who wants to understand or change the system works through its views, its caprock and its proposals.
+
+### B. Views
+
+A view answers one question about the lattice. Views climb Victor's ladder of abstraction [5], from a single request, through the whole system, up to change across commits. The initial set:
+
+- **Data-flow sankey:** How data moves from callers through scopes and APIs to tables
+- **Cross section, qualitative:** Which tables connect, as a chord of keys
+- **Cross section, quantitative:** Every column and key, as a matrix
+- **Scope sankey:** Which operations need which permission, and which tools hold it
+- **Flow and sequence diagrams:** How one part works, such as user authentication, step by step
+- **State diagram:** An entity's lifecycle, such as draft → reserved → running → closed
+- **Flame graph:** Where time goes in a request, from wide events
+- **Parallel coordinates and heatmaps:** Each operation across cost, latency, volume and errors
+- **Streamgraph and calendar:** Erosion and evolution over commits; when the loop ran and halted
+- **Small multiples:** Before and after, side by side, in every pull request
+
+### C. Caprock
+
+Caprock is what holds the shape while traffic wears the rest away. It has two parts. *Scopes* fix who may do what: each operation needs a permission, and each client tool, human or AI, holds a set of them. *Domain rules* fix what must always be true, written as evidence → rule → decision:
+
+> Evidence: `2 h × 20 m³/h = 40 m³ requested; 36 m³ unreserved`
+>
+> Rule: `requested_m3 ≤ available_m3`
+>
+> Decision: `DENY` — the reservation is refused and the canal window stays free.
+
+Rules may be mined from traffic by the asynchronous tools, but only a human places caprock, and the loop never moves it. Caprock plays the role that preserve geometry plays in generative design and that design rules play in modular systems.
+
+### D. Proven caprock with Bend 2
+
+Caprock can be made provable rather than merely tested. Bend 2, released by HigherOrderCO in September 2026, combines dependent types, checked program laws and automatic CPU and GPU parallelism [56]. A `law` states a property and a matching `def` supplies its proof, which the compiler checks case by case [57]. Domain rules become laws, and scopes become types: an operation can demand, as an argument, proof that its caller belongs to the farm that owns the record. A change that breaks either does not compile.
+
+Bend 2 also treats every value as usable at most once unless marked otherwise [57]. This affine ownership suits resources that must not be spent twice, such as reserved water, a lot's weight or a dispatched load, and it makes data movement explicit, which simplifies extracting the lattice's wiring for its views.
+
+Proofs cover only Bend 2 code, which conflicts with a language-agnostic lattice. The proposal therefore uses Bend 2 as a *specification layer*: laws and a reference implementation live in Bend 2, while production code may be written in any language and is checked against the reference by replaying real traffic.
+
+## IV. Erosion and Evolution
+
+### A. Physical cost
+
+![Around-Left: Tall: A worn rock spire under a wide teal cap, tiles falling from one side and new blocks growing at its foot](/pages/code-lattice/4-erosion-and-evolution.webp)
+
+The lattice is measured, not only drawn. Machine metrics come from a Grafana dashboard at both fine and coarse grain, and wide-event logs record for each request what it did and how long each part took. Because every event carries the commit ID of the lattice that served it, cost can be attributed to operations, tables and commits. A standard unit such as carbon per API call [53] turns "least electricity" into a number that can be compared across commits.
+
+### B. Two directions of change
+
+*Erosion* is negative change: merging operations that serve one intent, removing endpoints nobody calls, and dropping intermediate state that shared records make redundant. *Evolution* is positive change: adding or thickening what real traffic needs. Erosion leaves the caprock standing, as wind and water leave mesas and buttes; evolution grows new structure on it.
+
+### C. The asynchronous loop
+
+Traffic is analysed asynchronously by separate AI tools; that analysis is not part of the lattice. The tools estimate cost, mine candidate rules and propose changes. An hourly autoloop, in the style of autoresearch [42], keeps proposing. Each proposal is a pull request whose content is shown as diffs in the views: new structure enters, removed structure exits, and changed structure updates in place, in d3's sense [32]. With Bend 2, each pull request also carries proofs. An erosion that merges several calls into one operation states a law that the new operation equals the old sequence, and every existing law must be proven again. The reviewer sees the view diffs and the proof status together.
+
+### D. Human judgement as the boundary
+
+The proposal stops here, and says so. A human decides whether to accept or reject each change; where caprock goes; whether a smaller or coarser structure is worth its costs, such as harder partial failures and less detailed audit trails; which way the system should evolve; and when the loop halts. The loop holds at a threshold and only a human restarts it. A dead band like the mechanostat's [46] is one candidate for that threshold.
+
+## V. Case Studies
+
+### A. Ideal situation: Fieldday
+
+Fieldday is a fictional multi-farm cloud application; every route, table, policy and request in it is synthetic. Eight separate apps (water desk, sensor cloud, herd book, milk room, harvest desk, grain store, machine shop and dispatch yard) each keep their own inbox and local worksheets. A manager starting her day at six must open several of them. The proposed lattice replaces the eight inboxes with one morning board and one cloud call per intent. Its views can be explored in the [interactive case study](/pages/code-lattice-fieldday.html).
+
+<div className="size-m overflow-x-auto">
+<img src="/pages/code-lattice-fig-2.svg" alt="Bar chart of Fieldday before and after: Operations 208 to 31; Tables 65 to 33; Columns 307 to 145; Foreign keys 80 to 48; API groups 8 to 6; Scopes 27 to 23; Facts 47 to 15; Logs 15 to 15; Maps 3 to 3" className="min-w-[520px]" />
+</div>
+
+*Fig. 2. Erosion in Fieldday. Operations fall from 208 to 31 and tables from 65 to 33, while every log and map survives unchanged: the caprock. Bars are scaled to each row's current value.*
+
+The pattern in Fig. 2 is the paper's main observation. What eroded was intermediate state and redundant entry points: 32 local worksheets and hand-off tables disappeared, and 208 app-specific calls became 31 shared operations. What resisted was append-only history (15 logs), the maps that join facts (3), and almost every permission (27 scopes became 23). Each new operation records the old calls it absorbs, so the proposed system is a coarser grouping of the current one, and the published operations still enforce every domain rule.
+
+Twelve requests from a working farm day test the caprock (Table II). Half are refusals at a boundary, which shows that the smaller structure still says no where it must.
+
+**Table II.** Twelve requests, their rules, decisions and Bend 2 form
+
+| Request | Rule | Decision | Held as |
+| --- | --- | --- | --- |
+| A water turn overruns the allocation | `requested_m3 ≤ available_m3` | Deny | Law |
+| Release the unused part of a water turn | `used = closing − opening; return reserved − used` | Allow | Law |
+| The sensor gateway replays a batch | `insert only unseen (device_id, sequence) pairs` | Allow | Law |
+| Keep treated milk out of a shared tank | `no contributor may have a milk hold at collection time` | Deny | Type |
+| A clean sample cannot clear a warm milk lot | `require passing assay and acceptable temperature history` | Deny | Type |
+| Split one harvest into three labelled bins | `child weights must sum to the available parent weight` | Allow | Law |
+| Trace a rejection through a blend | `follow load lines and both parent edges within the manager’s farms` | Allow | Law |
+| Reconcile shrink after drying | `accept when scale weight is within the run’s 20 kg tolerance` | Allow | Law |
+| An available tractor is still grounded | `machine must be available and cleared for service` | Deny | Type |
+| Hold an overweight truck at the gate | `all lots released and gross weight within the manifest limit` | Deny | Type |
+| A crew login cannot acknowledge another farm’s alert | `resolve membership at the farm that owns the device` | Deny | Type |
+| One morning board for two farms | `restrict each feed to assigned farms before merging` | Allow | Law |
+
+![Around-Right: Tall: A narrow terraced farm with a water channel running down it and a grain silo on top](/pages/code-lattice/5-fieldday.webp)
+
+The last column of Table II shows how each rule is held in Bend 2. Rules about quantities become *laws*; for example, a gateway replaying a batch must leave the store unchanged, the same shape as the idempotence law in Bend 2's documentation:
+
+```
+law ingest_idempotent:
+  for store: Samples, batch: Batch
+  {ingest(ingest(store, batch), batch)
+    == ingest(store, batch) : Samples}
+```
+
+*Illustrative sketch following the documented law pattern; not checked against the compiler.*
+
+Rules about preconditions become *types*: a milk intake requires proof that the animal has no active hold, and a dispatch requires proof that gross weight is within the manifest limit. Affine ownership holds the farm's conservation rules, since reserved cubic metres, a parent lot's weight and a dispatched load can each be used once. Bend 2 runs two expressions bound together, such as `a b = f(x) g(y)`, in parallel, and runs a call marked `f!(x)` on the GPU when the `--gpu` flag is set [57]; the morning board can gather water turns, milk holds and pending loads in parallel, and sensor series and lineage traces are candidates for the GPU, with Grafana confirming any saving at the next commit.
+
+### B. Real world: Toroid
+
+[Toroid](https://github.com/yashbonde/toroid-kernel) is a small agent harness written in Go: a step loop, a gateway to any model, eight tools and a local trace store. Unlike Fieldday, nothing in this case is synthetic. Its lattice is read from Toroid's own trace store: 1,725 tool calls made by models over 31 sessions between 16 August and 10 September 2026. The full analysis can be explored in the [interactive case study](/pages/code-lattice-toroid.html).
+
+<div className="size-l overflow-x-auto">
+<img src="/pages/code-lattice-toroid-current.svg" alt="Current Toroid lattice, a sankey from intent to tool to component to resource. Most calls run through bash." className="min-w-[640px]" />
+</div>
+
+*Fig. 3. Toroid's current lattice. Read left to right: what the model was trying to do, the tool it used, the part of Toroid that ran it, and what it touched.*
+
+The traffic is concentrated. The `bash` tool carries 1,103 of the 1,725 calls (64%), and 460 of those only search the code or print a file. The `multiedit` tool fails in 8 of its 17 calls, mostly because its arguments differ from those of `edit`. From this evidence come five proposals (Table III): three erosions, one evolution and one new piece of caprock.
+
+**Table III.** Five proposals from Toroid's traffic
+
+| # | Kind | Change | Evidence |
+| --- | --- | --- | --- |
+| P1 | Evolution | Add a `search` tool | 378 of 1,103 `bash` calls (34%) only ran `grep`, `rg`, `find` or `ls` |
+| P2 | Erosion | Read files with `read`, not through `bash` | 82 `bash` calls only printed a file |
+| P3 | Erosion | Fold `multiedit` into `edit`, with one argument schema | 8 of 17 `multiedit` calls failed, 6 on argument shape |
+| P4 | Erosion | Fold `subagent_async` into `subagent` with an `async` flag | Both take exactly `task` and `model` |
+| P5 | Caprock | Refuse writes outside the work directory | Absolute and `~/` paths pass through unchanged |
+
+<div className="size-l overflow-x-auto">
+<img src="/pages/code-lattice-toroid-proposed.svg" alt="Proposed Toroid lattice. Searches move from bash to a new search tool, file reads move to read, and multiedit folds into edit." className="min-w-[640px]" />
+</div>
+
+*Fig. 4. The proposed lattice, with P1 to P4 applied. The intents on the left and the resources on the right do not change; only the wiring in the middle does. Purple marks what moves.*
+
+![Around-Left: Tall: Eight rings threaded on a post, one far larger than the rest](/pages/code-lattice/6-toroid.webp)
+
+Together the proposals would take Toroid from eight tools to seven and `bash` from 1,103 calls to 643. The five guards, the five store tables and the twenty event kinds stay as they are: they are Toroid's caprock. These effects are projections, which assume that each moved `bash` call becomes one call to the new tool. None of the proposals is implemented yet.
+
+[Pull request #18](https://github.com/yashbonde/toroid-kernel/pull/18) in the Toroid repository is an example of how such a change reaches a reviewer. It shows the current and proposed lattices side by side, with the evidence for each proposal, before any code is written. The pull request itself changes only the README; whether to accept each proposal is left to a person.
+
+[Issue #20](https://github.com/yashbonde/toroid-kernel/issues/20) then keeps the lessons that nobody has acted on yet. Each pull request adds what its own tool traffic says Toroid should change, one checkbox per lesson, and a box is ticked only when the change lands or a person declines it. It currently holds ten open lessons from two pull requests: the five above, and five from a later branch with 248 tool calls over two sessions. Two lessons appear in both sets, folding `multiedit` into `edit` and using `read` instead of printing files through `bash`. Independent traffic pointing at the same change is stronger evidence than either run alone.
+
+## VI. Discussion
+
+![Around-Right: Tall: A winding staircase with missing steps, a loose tile beside a gap and an open arch at the top](/pages/code-lattice/7-discussion.webp)
+
+The Fieldday case study is synthetic by design. This is a theoretical proposal, and the example exists to show the representation and the scale of change, not to prove a result. Its counts are consistent with the registry it is built from, but erosion on a real system remains to be shown. Toroid goes one step further: its traffic is real, but its proposals are not yet implemented, so their effects are still projections.
+
+Physical cost is described but not yet measured in either case study; Fieldday shows structural size and Toroid shows call counts, not Grafana metrics. Several questions stay open:
+
+1. **The halt threshold.** Candidates include a falling gain per proposal, a rising rejection rate, or churn in which the same parts are merged and split again. Each gives a different meaning to "stable".
+2. **Mined rules.** A rule that has always held in traffic may be a coincidence of past use rather than a true invariant. When a mined rule should become caprock is a human call, but the evidence a reviewer needs is not yet defined.
+3. **Views as the whole interface.** Since people never read code, each kind of decision needs a view that would expose a bad change. Which view catches which mistake is an empirical question.
+4. **Diffs between lattices.** A pull request is a diff between two lattices, shown through the views. Stable layouts across commits [28] are needed for those diffs to read clearly.
+5. **Proof cost.** Bend 2 has no proof search, no incremental compilation and, as far as published accounts show, no settled treatment of database and network effects [57]. The AI in the loop must write every proof in full, each hourly change needs a full rebuild, and rules with numeric tolerances, such as shrink after drying, are harder to prove than counting rules.
+6. **Terminology.** Readers from software architecture will hear "erosion" as decay [24]; the paper uses it in the geological sense.
+
+## VII. Conclusion
+
+![Around-Left: Tall: A whole butte under a teal cap, cut open to show a lattice of indigo cubes inside](/pages/code-lattice/8-conclusion.webp)
+
+A codebase is a structure under load. Traffic erodes the soft rock of intermediate state and redundant entry points, evolution grows what real use demands, and caprock holds the shape. The Code Lattice makes that structure visible as a spatial, language-agnostic model recorded at every commit, reshaped by an asynchronous AI loop and judged by people who never need to read the code. The synthetic Fieldday case shows the scale such erosion can reach and what survives it: logs, maps and permissions. Writing caprock as Bend 2 laws turns each proposed change into one that must carry its own proof. Measuring physical cost on a real system, proving Fieldday's laws in Bend 2, and defining when the loop should stop are the next steps.
+
+*The Fieldday case study is fictional; its figures are computed from a synthetic registry. Venues for [12] and [15] are as recalled and not yet confirmed.*

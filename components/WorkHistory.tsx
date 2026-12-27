@@ -1,93 +1,13 @@
-import Image from "next/image";
-import { ArrowDown } from "lucide-react";
-
-export default function AboutPage() {
+// The Work tab of the landing page: roles, consulting, research and education.
+export default function WorkHistory() {
     return (
-        <section className="work-page max-w-3xl mx-auto">
-            {/* Mobile Layout: Image full width, text below */}
-            <div className="work-hero flex flex-col sm:hidden mb-10">
-                <div className="mb-6 w-full">
-                    <Image
-                        src="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/photos/IMG_5522.webp"
-                        alt="Yash Bonde"
-                        width={400}
-                        height={250}
-                        className="object-cover max-w-full h-auto"
-                        priority
-
-                    />
-                </div>
-                <div className="flex-1">
-                    <div className="work-title text-3xl font-serif font-bold text-ink mb-2">Yash's Work</div>
-                    <div className="work-intro text-base text-ink mb-4">7+ years of work experience as builder of AI products that drive
-                        real business value. Designed and deployed and scaled agentic systems, led product development. Lived a 0 → 1 devtool
-                        startup journey. Open for consulting roles.<br /><br />
-                        Currently focusing on AI research in neural networks and automata theory.
-                        Building <a href="https://artha-pearl.vercel.app" target="_blank" rel="noopener noreferrer" className="underline">Project अर्थ (Artha)</a>
-                        {" "}on the side.{" "}
-                        <a href="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/resumes/Yash_Bonde.pdf" target="_blank" rel="noopener noreferrer" className="underline">
-                            Resume</a>. See code <a href="https://github.com/yashbonde" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>.
-                        Follow on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline">
-                            LinkedIn</a>, <a href="https://x.com/bondebhai" target="_blank" rel="noopener noreferrer" className="underline">
-                            X</a>, <a href="https://www.youtube.com/@yash_bonde" target="_blank" rel="noopener noreferrer" className="underline">
-                            YouTube</a>.
-                    </div>
-                    <div className="text-link mb-1 underline">
-                        <a href="https://artha-pearl.vercel.app" target="_blank" rel="noopener noreferrer" className="underline inline-flex items-center gap-2 ">
-                            Project अर्थ (Artha)
-                        </a>
-                    </div>
-                    <div className="text-link mb-1 underline">
-                        <a href="#work-experience" className="underline inline-flex items-center gap-2 ">
-                            Experience
-                            <ArrowDown className="w-4 h-4 font-bold text-link" />
-                        </a>
-                    </div>
-                    <div className="text-link mb-4 underline">
-                        <a href="#projects" className="underline inline-flex items-center gap-2 ">
-                            Projects
-                            <ArrowDown className="w-4 h-4 font-bold text-link" />
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            {/* Desktop Layout: Image and text side by side */}
-            <div className="work-hero hidden sm:flex sm:flex-row items-start sm:items-end gap-10 mb-10">
-                {/* Image on the left */}
-                <div className="flex-shrink-0 w-full sm:w-auto">
-                    <Image
-                        src="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/photos/IMG_5717.webp"
-                        alt="Yash Bonde"
-                        width={400}
-                        height={250}
-                        className="object-cover max-w-full h-auto"
-                        priority
-
-                    />
-                </div>
-
-                {/* Text content on the right */}
-                <div className="flex-1 flex flex-col justify-end">
-                    <div className="work-title text-3xl font-serif font-bold text-ink mb-2">Yash's Work</div>
-                    <div className="work-intro text-base text-ink mb-4">Builder of AI products that drive
-                        real business value. Designed, deployed and scaled agentic systems. Lived a 0 → 1 devtool
-                        startup journey, led product development. Open for consulting roles.<br /><br />
-                        Currently focusing on AI research in neural networks and automata theory.
-                        Building <a href="https://artha-pearl.vercel.app" target="_blank" rel="noopener noreferrer" className="underline">Project अर्थ (Artha)</a>
-                        {" "}on the side.{" "}
-                        <a href="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/resumes/Yash_Bonde.pdf" target="_blank" rel="noopener noreferrer" className="underline">
-                            Resume</a>. See code <a href="https://github.com/yashbonde" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>.
-                        Follow on <a href="https://in.linkedin.com/in/yash-bonde" target="_blank" rel="noopener noreferrer" className="underline">
-                            LinkedIn
-                        </a>, <a href="https://x.com/bondebhai" target="_blank" rel="noopener noreferrer" className="underline">
-                            X
-                        </a>, <a href="https://www.youtube.com/@yash_bonde" target="_blank" rel="noopener noreferrer" className="underline">
-                            YouTube
-                        </a>.
-                    </div>
-                </div>
-            </div>
+        <div>
+            <p className="work-intro">
+                7+ years of work experience as builder of AI products that drive real business value.
+                Designed, deployed and scaled agentic systems, led product development. Open for consulting roles.
+                {" "}<a href="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/resumes/Yash_Bonde.pdf" target="_blank" rel="noopener noreferrer">Resume</a>.
+                {" "}See code on <a href="https://github.com/yashbonde" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
 
             <section id="work-experience" className="work-experience mb-8" aria-labelledby="work-experience-heading">
                 <h2 id="work-experience-heading" className="work-section-title">Work Experience</h2>
@@ -418,7 +338,7 @@ export default function AboutPage() {
             </section>
 
             {/* Education */}
-            <div id="education" className="work-education">
+            <div id="education" className="work-education mb-8">
                 <h2 className="work-section-title">Education</h2>
                 <details className="work-archive-item">
                     <summary><span className="work-date">May 2015 — May 2019 <small>Raipur</small></span><span>B. Tech., Electronics &amp; Telecommunication <small><a href="https://www.nitrr.ac.in/" target="_blank" rel="noopener noreferrer">NIT Raipur ↗</a></small></span></summary>
@@ -441,6 +361,6 @@ export default function AboutPage() {
                 </div>
                 </details>
             </div>
-        </section>
+        </div>
     );
 }

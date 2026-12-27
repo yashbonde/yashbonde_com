@@ -104,6 +104,18 @@
 </head>
 
 <body class="bg-bg text-white font-mono antialiased scroll-smooth overflow-x-hidden">
+<!-- home-bar -->
+<style>
+.home-bar{all:initial;color-scheme:dark;position:fixed;z-index:9999;inset:0 0 auto 0;box-sizing:border-box;height:40px;display:flex;align-items:center;padding:0 16px;background:light-dark(#fff,#161616);border-bottom:1px solid light-dark(#d1d5db,#333)}
+.home-bar a{all:unset;cursor:pointer;color:light-dark(#111,#eee);font:500 13px/40px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif}
+.home-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.home-bar a:focus-visible{outline:2px solid;outline-offset:-8px}
+html{padding-top:40px;scroll-padding-top:52px}
+nav.sticky{top:40px!important}
+@media print{.home-bar{display:none}html{padding-top:0}}
+</style>
+<nav class="home-bar" aria-label="Site"><a href="/">&larr; Back to yashbonde.com</a></nav>
+<!-- /home-bar -->
     <div class="scanlines fixed inset-0 pointer-events-none z-[1000] opacity-15"></div>
     <div class="grid-bg fixed inset-0 z-[-1]"></div>
 

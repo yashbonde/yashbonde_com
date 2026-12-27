@@ -1,14 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useId, useMemo, useCallback, useRef, type CSSProperties, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { postInGroup, resolveFilter } from "@/lib/tag-groups";
+import { groupColor, resolveFilter, rowKey, rowTopics } from "@/lib/tag-groups";
+import { EASE_OUT, prefersReducedMotion, useBrowserLayoutEffect } from "@/lib/motion";
+import { monthOf, monthYear, yearOf } from "@/lib/dates";
 
 type Post = {
     slug: string;
     url?: string;
     group?: string;
+    subgroup?: string;
     frontMatter: {
         title: string;
         subtitle?: string;
@@ -24,31 +28,18 @@ type LandingBlogListProps = {
     initialTags: string[];
 };
 
-const generateTagColor = (tag: string, randomSeed: number) => {
-    let hash = 0;
-    for (let i = 0; i < tag.length; i++) {
-        const char = tag.charCodeAt(i);
-        hash = ((hash << 5) - hash) + char;
-        hash = hash & hash;
-    }
-    const combinedSeed = Math.abs(hash + randomSeed);
-    const hue = (combinedSeed * 137.508) % 360;
-    const saturation = 60 + (combinedSeed % 30);
-    const lightness = 35 + (combinedSeed % 20);
-
-    const bgColor = '#f3f4f6';
-    const textColor = '#374151';
-    const hoverColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-    const hoverColorWithAlpha = `hsla(${hue}, ${saturation}%, ${lightness}%, 0.25)`;
-
-    return {
-        bg: bgColor,
-        text: textColor,
-        hover: hoverColor,
-        hoverAlpha: hoverColorWithAlpha,
-        hoverText: '#ffffff'
-    };
+// Rows shown as a full-width card, by section name or post slug. The background
+// comes from the picture; "contain" is for pictures drawn on plain white.
+const CARDS: Record<string, { image: string; background: string; dark?: boolean; contain?: boolean }> = {
+    "Code Lattice: New dimensions for coding": { image: "/pages/code-lattice-cover.webp", background: "#e9e7f8", contain: true },
+    "Neural Automata": { image: "/pages/neural-automata/arch-card.webp", background: "#e6efd3" },
+    "panchayati-raj": { image: "/pages/constitution-cover.webp", background: "#fbe3d6" },
+    "Barto Sutton": { image: "/pages/barto-sutton-cover.webp", background: "#1b0f12", dark: true },
 };
+
+// Sets --topic, which the dot, filter button and open section line all use.
+const topicStyle = (groupName?: string) =>
+    ({ "--topic": (groupName && groupColor(groupName)) || "#5f6670" }) as CSSProperties;
 
 function EmptyFilterState({ tag, onClear }: { tag: string; onClear: () => void }) {
     useEffect(() => {
@@ -66,63 +57,251 @@ function EmptyFilterState({ tag, onClear }: { tag: string; onClear: () => void }
     );
 }
 
-export default function LandingBlogList({ initialPosts, initialTags }: LandingBlogListProps) {
-    const searchParams = useSearchParams();
-    const [selectedFilter, setSelectedFilter] = useState<string | null>(
-        resolveFilter(searchParams.get("tag"))
+// Inside a section its name is already on screen, so "Neural Automata #3: ..."
+// becomes "#3: ..." and "Code Lattice: Related Work" becomes "Related Work".
+function titleInSection(title: string, sectionName: string) {
+    const prefix = sectionName.split(":")[0];
+    if (title.startsWith(`${prefix}: `)) return title.slice(prefix.length + 2);
+    if (title.startsWith(`${prefix} #`)) return title.slice(prefix.length + 1);
+    return title;
+}
+
+type RenderPostLink = (post: Post, title?: string) => ReactNode;
+
+function PieceCount({ count }: { count: number }) {
+    return (
+        <span className="archive-section-meta">
+            <span className="archive-section-count">{count}</span>
+            <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+            >
+                <polyline points="6 9 12 15 18 9" />
+            </svg>
+        </span>
     );
-    const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+}
 
-    const toggleGroup = (groupName: string) => {
-        setExpandedGroups(prev => ({
-            ...prev,
-            [groupName]: !prev[groupName]
-        }));
-    };
+function SectionPosts({ name, posts, renderPostLink }: { name: string; posts: Post[]; renderPostLink: RenderPostLink }) {
+    // Months are enough unless the section spans several years.
+    const spansYears = new Set(posts.map(post => yearOf(post.frontMatter.date))).size > 1;
+    const dateLabel = spansYears ? monthYear : monthOf;
+    return (
+        <ul className="archive-section-list">
+            {posts.map((post, i) => (
+                <li key={post.slug}>
+                    {post.subgroup && post.subgroup !== posts[i - 1]?.subgroup && (
+                        <h3 className="archive-subsection-title">{post.subgroup}</h3>
+                    )}
+                    <div className="flex items-baseline">
+                        <span className="archive-month" data-with-year={spansYears || undefined}>
+                            {dateLabel(post.frontMatter.date)}
+                        </span>
+                        {renderPostLink(post, titleInSection(post.frontMatter.title, name))}
+                    </div>
+                </li>
+            ))}
+        </ul>
+    );
+}
 
-    const [mounted, setMounted] = useState(false);
+// A section has its picture on the left, a single post on the right. A section opens its posts under the
+// headline, a single post goes to its page; either way the whole card is the target.
+// "Code Lattice: New dimensions for coding" reads as a headline with a line under it.
+function Card({ card, posts, topic, date, renderPostLink }: {
+    card: (typeof CARDS)[string];
+    posts: Post[];
+    topic?: string;
+    date?: string;
+    renderPostLink: RenderPostLink;
+}) {
+    const [open, setOpen] = useState(false);
+    const panelId = useId();
+    const { group, slug, frontMatter } = posts[0];
+    const [headline, ...rest] = (group ?? frontMatter.title).split(": ");
+    const dek = rest.join(": ");
+
+    const words = (
+        <>
+            <span className="card-meta">
+                <span className="topic-dot" aria-hidden="true" />
+                {topic} · {monthYear(date)}
+            </span>
+            <span className="card-headline" dangerouslySetInnerHTML={{ __html: headline }} />
+            {dek && <span className="card-dek" dangerouslySetInnerHTML={{ __html: dek }} />}
+            {group && <PieceCount count={posts.length} />}
+        </>
+    );
+
+    return (
+        <div className="card" data-section={group ? "" : undefined} data-dark={card.dark} style={{ background: card.background }}>
+            <div className="card-words">
+                {group ? (
+                    <button type="button" className="card-target" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
+                        {words}
+                    </button>
+                ) : (
+                    <Link href={`/blogs/${slug}`} className="card-target" prefetch={false}>{words}</Link>
+                )}
+                {group && (
+                    <div id={panelId} className="card-panel" data-open={open} inert={!open}>
+                        <div className="card-panel-clip">
+                            <SectionPosts name={group} posts={posts} renderPostLink={renderPostLink} />
+                        </div>
+                    </div>
+                )}
+            </div>
+            <div className="card-picture" data-contain={card.contain}>
+                <Image src={card.image} alt="" fill sizes="(max-width: 639px) 90vw, 24rem" />
+            </div>
+        </div>
+    );
+}
+
+// A group of posts, collapsed to its name. Clicking the name slides the posts
+// open to the right; when both don't fit, the section scrolls sideways.
+function ArchiveSection({ name, posts, renderPostLink }: {
+    name: string;
+    posts: Post[];
+    renderPostLink: RenderPostLink;
+}) {
+    const [open, setOpen] = useState(false);
+    const trackRef = useRef<HTMLDivElement>(null);
+    const panelRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    const panelId = useId();
+
+    // The panel opens to the width of its longest title, so titles stay on one line.
     useEffect(() => {
-        setMounted(true);
+        const content = contentRef.current;
+        if (!content) return;
+        const observer = new ResizeObserver(() => {
+            panelRef.current?.style.setProperty("--panel-width", `${Math.ceil(content.getBoundingClientRect().width)}px`);
+        });
+        observer.observe(content);
+        return () => observer.disconnect();
     }, []);
 
-    const randomSeed = useMemo(() => 42, []); // Use stable seed for hydration consistency
-
-    const tagColors = useMemo(() => {
-        const colors: Record<string, any> = {};
-        initialTags.forEach(tag => {
-            colors[tag] = generateTagColor(tag, randomSeed);
+    // Keep the panel's right edge in view while it grows.
+    useEffect(() => {
+        const track = trackRef.current;
+        const panel = panelRef.current;
+        if (!open || !track || !panel) return;
+        const observer = new ResizeObserver(() => {
+            track.scrollLeft = track.scrollWidth;
         });
-        return colors;
-    }, [initialTags, randomSeed]);
+        const stop = () => observer.disconnect();
+        observer.observe(panel);
+        // Hand scrolling back to the reader once open, or as soon as they scroll.
+        const timer = setTimeout(stop, 600);
+        track.addEventListener("wheel", stop, { passive: true });
+        track.addEventListener("touchstart", stop, { passive: true });
+        return () => {
+            stop();
+            clearTimeout(timer);
+            track.removeEventListener("wheel", stop);
+            track.removeEventListener("touchstart", stop);
+        };
+    }, [open]);
+
+    const closeFromPanel = () => {
+        setOpen(false);
+        toggleRef.current?.focus({ preventScroll: true });
+    };
+
+    return (
+        <div ref={trackRef} className="archive-section">
+            <button
+                ref={toggleRef}
+                type="button"
+                className="archive-section-toggle text-link hover:text-link-hover transition-colors"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpen(!open)}
+            >
+                <span className="archive-section-name">{name}</span>
+                <PieceCount count={posts.length} />
+            </button>
+            <div
+                ref={panelRef}
+                id={panelId}
+                className="archive-section-panel"
+                data-open={open}
+                inert={!open}
+            >
+                <div className="archive-section-clip">
+                    <div ref={contentRef} className="archive-section-content">
+                        <button type="button" className="archive-section-close" onClick={closeFromPanel}>
+                            ← close
+                        </button>
+                        <SectionPosts name={name} posts={posts} renderPostLink={renderPostLink} />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default function LandingBlogList({ initialPosts, initialTags }: LandingBlogListProps) {
+    const searchParams = useSearchParams();
+    // The URL holds the filter, so it clears when the URL goes back to "/".
+    const selectedFilter = resolveFilter(searchParams.get("tag"));
+
+    const listRef = useRef<HTMLUListElement>(null);
+    const before = useRef<{ height: number; spots: Map<string, { x: number; y: number }> } | null>(null);
+
+    const measureRows = () => {
+        const list = listRef.current;
+        if (!list) return null;
+        const { top, left, height } = list.getBoundingClientRect();
+        const spots = [...list.querySelectorAll<HTMLElement>("[data-row]")].map(row => {
+            const box = row.getBoundingClientRect();
+            return [row.dataset.row!, { x: box.left - left, y: box.top - top }] as const;
+        });
+        return { height, spots: new Map(spots) };
+    };
+
+    // After a filter click, rows that stay glide from where they were, new rows
+    // fade in, and the list eases to its new height.
+    useBrowserLayoutEffect(() => {
+        const list = listRef.current;
+        const from = before.current;
+        before.current = null;
+        if (!list || !from || prefersReducedMotion()) return;
+
+        const to = measureRows()!;
+        const timing = { duration: 420, easing: EASE_OUT };
+        const animations = [list.animate([{ height: `${from.height}px` }, { height: `${to.height}px` }], timing)];
+        list.querySelectorAll<HTMLElement>("[data-row]").forEach(row => {
+            const was = from.spots.get(row.dataset.row!);
+            const now = to.spots.get(row.dataset.row!)!;
+            animations.push(was === undefined
+                ? row.animate(
+                    [{ opacity: 0, transform: "translateY(0.5rem)" }, { opacity: 1, transform: "none" }],
+                    { ...timing, delay: 100, fill: "backwards" }
+                )
+                : row.animate([{ transform: `translate(${was.x - now.x}px, ${was.y - now.y}px)` }, { transform: "none" }], timing));
+        });
+        return () => animations.forEach(animation => animation.cancel());
+    }, [selectedFilter]);
+
+    const topics = useMemo(() => rowTopics(initialPosts), [initialPosts]);
 
     const filteredPosts = useMemo(() => {
         if (!selectedFilter) {
             return initialPosts;
         }
 
-        return initialPosts.filter(post => postInGroup(post.frontMatter.tags, selectedFilter));
-    }, [selectedFilter, initialPosts]);
-
-    const featuredPosts = useMemo(() => {
-        const featuredSlugs = [
-            "artha-bench",
-            "toroid-agentic-kernels",
-            "automata/0-prologue-start",
-        ];
-        return featuredSlugs
-            .map(slug => initialPosts.find(post => post.slug === slug))
-            .filter((post): post is Post => !!post);
-    }, [initialPosts]);
-
-    const groupCounts = useMemo(() => {
-        const counts: Record<string, number> = {};
-        filteredPosts.forEach(post => {
-            if (post.group) {
-                counts[post.group] = (counts[post.group] || 0) + 1;
-            }
-        });
-        return counts;
-    }, [filteredPosts]);
+        return initialPosts.filter(post => topics.get(rowKey(post)) === selectedFilter);
+    }, [selectedFilter, initialPosts, topics]);
 
     const syncFilterToUrl = useCallback((filter: string | null) => {
         const url = filter ? `/?tag=${encodeURIComponent(filter)}` : "/";
@@ -138,17 +317,17 @@ export default function LandingBlogList({ initialPosts, initialTags }: LandingBl
     }, []);
 
     const handleFilterClick = (filter: string) => {
+        before.current = measureRows();
         const newFilter = selectedFilter === filter ? null : filter;
-        setSelectedFilter(newFilter);
         syncFilterToUrl(newFilter);
     };
 
-    const renderPostLink = (post: Post) => {
+    const renderPostLink = (post: Post, title = post.frontMatter.title) => {
         const isArtifact = !!post.url || !!post.frontMatter.generated;
         const content = (
             <span
                 className="text-link group-hover:text-link-hover transition-colors"
-                dangerouslySetInnerHTML={{ __html: post.frontMatter.title }}
+                dangerouslySetInnerHTML={{ __html: title }}
             />
         );
 
@@ -185,156 +364,74 @@ export default function LandingBlogList({ initialPosts, initialTags }: LandingBl
     };
 
     const renderPostItems = (posts: Post[]) => {
-        const renderedGroups = new Set<string>();
+        // One row per ungrouped post or group. A group sits where its first post
+        // is and takes the date of its newest one.
+        const rows = new Map<string, Post[]>();
+        posts.forEach(post => rows.set(rowKey(post), [...(rows.get(rowKey(post)) ?? []), post]));
 
-        return posts.map((post, index) => {
-            const year = post.frontMatter.date ? post.frontMatter.date.split('-')[0] : '';
-            const prevYear = index > 0
-                ? posts[index - 1].frontMatter.date?.split('-')[0] ?? ''
-                : '';
-            const showYear = year && year !== prevYear;
-
-            if (post.group && groupCounts[post.group] > 1) {
-                if (renderedGroups.has(post.group)) {
-                    if (expandedGroups[post.group]) {
-                        return (
-                            <li key={post.slug} className="flex items-baseline ml-6">
-                                <span className="archive-year" aria-hidden="true" />
-                                {renderPostLink(post)}
-                            </li>
-                        );
-                    }
-                    return null;
-                }
-
-                renderedGroups.add(post.group);
-                const isExpanded = !!expandedGroups[post.group];
+        let prevYear = '';
+        return [...rows].map(([key, rowPosts]) => {
+            const date = rowPosts.map(post => post.frontMatter.date ?? '').sort().at(-1);
+            const topic = topics.get(key);
+            const card = CARDS[rowPosts[0].group ?? key];
+            if (card) {
+                prevYear = ''; // the row after a card shows its year again
                 return (
-                    <li key={`group-${post.group}`} className="flex flex-col">
-                        <div className="flex items-baseline">
-                            <span className="archive-year">{showYear ? year : ''}</span>
-                            <button
-                                onClick={() => toggleGroup(post.group!)}
-                                className="text-link hover:text-link-hover transition-colors text-left cursor-pointer flex items-center gap-1.5 group"
-                                style={{ textDecoration: 'none' }}
-                            >
-                                <svg
-                                    width="12"
-                                    height="12"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2.5"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
-                                >
-                                    <polyline points="6 9 12 15 18 9" />
-                                </svg>
-                                <span>{post.group}</span>
-                            </button>
-                        </div>
-                        {isExpanded && (
-                            <div className="flex items-baseline ml-6 mt-1">
-                                <span className="archive-year" aria-hidden="true" />
-                                {renderPostLink(post)}
-                            </div>
-                        )}
+                    <li key={key} data-row={key} className="card-row" style={topicStyle(topic)}>
+                        <Card card={card} posts={rowPosts} topic={topic} date={date} renderPostLink={renderPostLink} />
                     </li>
                 );
             }
 
+            const year = yearOf(date);
+            const yearLabel = year !== prevYear ? year : '';
+            prevYear = year;
             return (
-                <li key={post.slug} className="flex items-baseline">
-                    <span className="archive-year">{showYear ? year : ''}</span>
-                    {renderPostLink(post)}
+                <li key={key} data-row={key} className="flex items-baseline" style={topicStyle(topic)}>
+                    <span className="archive-year">{yearLabel}</span>
+                    <span className="archive-month">{monthOf(date)}</span>
+                    <span className="topic-dot" role="img" aria-label={topic} title={topic} />
+                    {rowPosts.length > 1
+                        ? <ArchiveSection name={rowPosts[0].group!} posts={rowPosts} renderPostLink={renderPostLink} />
+                        : renderPostLink(rowPosts[0])}
                 </li>
             );
         });
     };
 
     return (
-        <div className="mt-12">
-            <section className="featured-posts" aria-labelledby="featured-heading">
-                <div className="featured-posts-heading">
-                    <h2 id="featured-heading">Featured</h2>
-                    <span>Recent work and larger projects</span>
-                </div>
-                <div className="featured-posts-grid">
-                    {featuredPosts.map(post => (
-                        <Link
-                            key={post.slug}
-                            href={`/blogs/${post.slug}`}
-                            className="featured-post group"
-                            prefetch={false}
-                        >
-                            {post.frontMatter.ogImage && (
-                                <div className="featured-post-image">
-                                    <img src={post.frontMatter.ogImage} alt="" />
-                                </div>
-                            )}
-                            <div className="featured-post-copy">
-                                <span className="featured-post-meta">
-                                    {post.frontMatter.tags?.[0]} · {post.frontMatter.date?.slice(0, 4)}
-                                </span>
-                                <h3 dangerouslySetInnerHTML={{ __html: post.frontMatter.title }} />
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            </section>
-
-            <h2 id="archive-heading" className="archive-heading">Writing, artifacts &amp; links</h2>
+        <div>
             <div className="mb-8">
                 {/* Filters */}
                 {initialTags.length > 0 && (
                     <div className="flex flex-wrap gap-2 font-mono text-xs">
                         {/* Tag group filters */}
-                        {initialTags.map((tag: string) => {
-                            const colors = tagColors[tag];
-                            const isActive = selectedFilter === tag;
-                            return (
-                                <button
-                                    key={tag}
-                                    onClick={() => handleFilterClick(tag)}
-                                    className="px-3 py-1 rounded-full transition-all duration-200"
-                                    style={{
-                                        backgroundColor: isActive ? colors.hover : colors.bg,
-                                        color: isActive ? colors.hoverText : colors.text,
-                                        opacity: isActive ? 1 : 0.8,
-                                        boxShadow: isActive ? `0 2px 8px ${colors.hoverAlpha}` : 'none'
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        if (!isActive) {
-                                            e.currentTarget.style.backgroundColor = colors.hover;
-                                            e.currentTarget.style.color = colors.hoverText;
-                                        }
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        if (!isActive) {
-                                            e.currentTarget.style.backgroundColor = colors.bg;
-                                            e.currentTarget.style.color = colors.text;
-                                        }
-                                    }}
-                                >
-                                    {tag}
-                                </button>
-                            );
-                        })}
+                        {initialTags.map((tag) => (
+                            <button
+                                key={tag}
+                                type="button"
+                                onClick={() => handleFilterClick(tag)}
+                                className="topic-filter"
+                                style={topicStyle(tag)}
+                                aria-pressed={selectedFilter === tag}
+                            >
+                                <span className="topic-dot" aria-hidden="true" />
+                                {tag}
+                            </button>
+                        ))}
                     </div>
                 )}
             </div>
 
             <div className="landing-archive-grid">
-                <section className="archive-column" aria-labelledby="archive-heading">
-                    <ul className="archive-list">{renderPostItems(filteredPosts)}</ul>
+                <section className="archive-column" aria-label="Artifacts">
+                    <ul ref={listRef} className="archive-list">{renderPostItems(filteredPosts)}</ul>
                 </section>
 
                 {filteredPosts.length === 0 && selectedFilter && (
                     <EmptyFilterState
                         tag={selectedFilter}
                         onClear={() => {
-                            setSelectedFilter(null);
                             syncFilterToUrl(null);
                         }}
                     />

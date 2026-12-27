@@ -10,10 +10,10 @@ export default function References({ references }: ReferencesProps) {
 
     return (
         <div className="pt-2 pb-4 relative text-left">
-            <h3 className="text-xl font-serif font-bold text-ink mb-6">Important Links</h3>
+            <h3 id="important-links" className="text-xl font-serif font-bold text-ink mb-6">Important Links</h3>
             <ul className="list-none p-0 space-y-2">
                 {references.map((ref, index) => (
-                    <li key={index} className="group">
+                    <li key={index} id={`ref-${index + 1}`} className="group reference-item">
                         <div className="flex flex-col items-left">
                             <div className="flex items-start justify-left gap-2">
                                 <span className="text-xs font-mono text-ink/40 mt-1">[{index + 1}]</span>
@@ -44,7 +44,7 @@ export default function References({ references }: ReferencesProps) {
                                         }
                                     })()
                                 ) : (
-                                    <span className="font-medium text-ink">
+                                    <span className="font-medium ref-missing">
                                         {ref.title}
                                     </span>
                                 )}

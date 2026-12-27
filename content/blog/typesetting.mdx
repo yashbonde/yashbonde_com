@@ -65,6 +65,8 @@ This paragraph is an example of text wrapping. By using the `Around-Left:` prefi
 
 Similarly, `Around-Right:` pushes the image to the right margin. Notice how the spacing between the image and the text is handled automatically by the component. This flexibility allows for a more dynamic "zig-zag" layout when multiple images are used in sequence, making the reading experience more engaging and less monotonous. It's a simple syntax that brings powerful design capabilities to your blog posts.
 
+For thin vertical images, add **Tall:** after the prefix, as in `![Around-Right: Tall: A stack of blocks](/image.webp)`. The image stays narrow, and subheadings can sit beside it instead of starting below.
+
 ---
 
 ### Mathematical Typesetting
@@ -135,6 +137,25 @@ Works with table too.
 | **Goal** | Feedback & Flow |
 </SizedSection>
 
+
+---
+
+### Page Navigation
+
+Every post gets two ways to move around, with nothing to add in the MDX. Both sit in the margins, so they only appear when the window is wide enough.
+
+#### Side Menu
+Pinned to the left edge. It lists the headings in the post, using the top two levels it finds, and highlights the section being read. Click one to scroll to it. Posts with fewer than two headings don't show it.
+
+#### Minimap
+Pinned to the right edge, like the one in a text editor. Drag the shaded slider to scroll, or click anywhere on the map to jump there.
+
+To turn either one off for a post, set it to `false` in the frontmatter:
+
+```yaml
+sideMenu: false
+minimap: false
+```
 
 ---
 

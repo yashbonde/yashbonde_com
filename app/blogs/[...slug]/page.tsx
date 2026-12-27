@@ -6,9 +6,13 @@ import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
+import { rehypeCitations } from "@/lib/rehype-citations";
+import PostHeader from "@/components/PostHeader";
 import TagsDisplay from "@/components/TagsDisplay";
 import References from "@/components/References";
 import ReferenceHover from "@/components/ReferenceHover";
+import Minimap from "@/components/Minimap";
+import SideMenu from "@/components/SideMenu";
 import CopyButton from "@/components/CopyButton";
 import type { Metadata } from "next";
 
@@ -84,8 +88,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         redirect(post.frontMatter.url);
     }
 
+    // Reference URLs may be relative to the post's folder.
+    const basePath = ['/blogs', ...slug.slice(0, -1), ''].join('/');
+    const resolvedReferences = post.frontMatter.references.map(ref =>
+        !ref.url || /^(https?:|\/)/.test(ref.url)
+            ? ref
+            : { ...ref, url: `${basePath}${ref.url.replace(/^\.\//, '')}` }
+    );
+
+    // Headings start below a wrapped image. Subheadings may sit beside a tall one.
     const createHeading = (Tag: string) => (props: any) => (
-        <Tag {...props} className="group relative mx-auto" style={{ maxWidth: '48rem', width: '100%', clear: 'both' }}>
+        <Tag
+            {...props}
+            className="group relative mx-auto"
+            style={{ maxWidth: '48rem', width: '100%', clear: /h[12]/.test(Tag) ? 'both' : 'var(--subheading-clear, both)' }}
+        >
             {props.id && <CopyButton id={props.id} />}
             {props.children}
         </Tag>
@@ -115,6 +132,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 cleanAlt = cleanAlt.replace(/^Around-Right:?\s*/, "");
             }
 
+            const isTall = floatClass !== "" && cleanAlt.startsWith("Tall:");
+            if (isTall) cleanAlt = cleanAlt.replace(/^Tall:\s*/, "");
+
             if (cleanAlt.startsWith("S:")) {
                 sizeClass = "size-s";
                 cleanAlt = cleanAlt.replace(/^S:\s*/, "");
@@ -131,6 +151,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             else if (className?.includes("size-m")) sizeClass = "size-m";
             else if (className?.includes("size-l")) sizeClass = "size-l";
             else if (className?.includes("size-xl")) sizeClass = "size-xl";
+
+            if (isTall) {
+                return <img {...rest} alt={cleanAlt} className={`${floatClass} wrap-tall`} loading="lazy" />;
+            }
 
             if (floatClass) {
                 return (
@@ -188,6 +212,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
             );
         },
+        // A name in a transcript. It is also listed in the side menu, under its section.
+        Speaker: ({ id, children }: { id?: string, children: string }) => (
+            <strong
+                id={id ?? children.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
+                className="speaker"
+                data-menu-item=""
+            >
+                {children}
+            </strong>
+        ),
         SizedSection: ({ size = 'l', children }: { size: string, children: React.ReactNode }) => {
             return <div className={`size-${size}`}>{children}</div>
         },
@@ -255,8 +289,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     return (
         <article className={isGenerated ? "generated-page" : "authored-page"}>
+            {post.frontMatter.minimap !== false && <Minimap key={`minimap-${slugString}`} />}
+            {post.frontMatter.sideMenu !== false && <SideMenu key={`menu-${slugString}`} />}
             <div className="prose py-4 mt-4 px-8">
                 <div className="mx-auto" style={{ maxWidth: '48rem', width: '100%' }}>
+                    {isGenerated ? (
+                    <>
                     {post.frontMatter.ogImage && (
                         <div className="article-cover overflow-hidden rounded-lg">
                             <img
@@ -266,26 +304,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             />
                         </div>
                     )}
-                    <div className={isGenerated ? "generated-header" : "authored-header"}>
-                    {isGenerated && post.frontMatter.eyebrow && (
+                    <div className={"generated-header"}>
+                    {post.frontMatter.eyebrow && (
                         <div className="generated-eyebrow">{post.frontMatter.eyebrow}</div>
                     )}
-                    {!isGenerated && (
-                        <div className="authored-eyebrow">
-                            Yash&apos;s Notes{post.frontMatter.tags?.[0] ? ` / ${post.frontMatter.tags[0]}` : ""}
-                        </div>
-                    )}
-                    <div className={isGenerated ? "generated-title" : "authored-title"}>{post.frontMatter.title}</div>
+                    <div className="generated-title">{post.frontMatter.title}</div>
                     {post.frontMatter.subtitle && (
-                        <div className={isGenerated ? "generated-dek" : "authored-dek"}>{post.frontMatter.subtitle}</div>
+                        <div className="generated-dek">{post.frontMatter.subtitle}</div>
                     )}
                     {post.frontMatter.date && (
-                        <div className={isGenerated ? "generated-meta" : "authored-meta"}>
-                            {isGenerated ? (post.frontMatter.generator || "AI-generated") : "Yash Bonde"} · {post.frontMatter.date}
+                        <div className="generated-meta">
+                            {post.frontMatter.generator || "AI-generated"} · {post.frontMatter.date}
                         </div>
                     )}
                     {post.frontMatter.tags && post.frontMatter.tags.length > 0 && (
                         <TagsDisplay tags={post.frontMatter.tags} />
+                    )}
+                    </div>
+                    </>
+                    ) : (
+                        <PostHeader post={post.frontMatter} />
                     )}
                     {post.frontMatter.disclaimer && (
                         <div className="text-sm text-gray-500 text-center italic mb-12">
@@ -302,7 +340,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             </div>
                         </div>
                     )}
-                    </div>
                 </div>
             </div>
             <div className="prose px-8">
@@ -312,41 +349,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     options={{
                         mdxOptions: {
                             remarkPlugins: [remarkGfm, remarkMath],
-                            rehypePlugins: [rehypeKatex, rehypeSlug],
+                            rehypePlugins: [[rehypeCitations, { references: resolvedReferences }], rehypeKatex, rehypeSlug],
                         },
                     }}
                 />
-                {(
-                    (() => {
-                        const currentPathSegments = slug.slice(0, -1);
-                        const basePath = currentPathSegments.length > 0
-                            ? `/blogs/${currentPathSegments.join('/')}/`
-                            : '/blogs/';
-
-                        const resolvedReferences = post.frontMatter.references.map(ref => {
-                            if (!ref.url) return ref;
-                            const isExternal = ref.url.startsWith('http') || ref.url.startsWith('//');
-                            const isRootRelative = ref.url.startsWith('/');
-
-                            if (!isExternal && !isRootRelative) {
-                                // Resolve relative to current folder
-                                const cleanUrl = ref.url.startsWith('./') ? ref.url.substring(2) : ref.url;
-                                return {
-                                    ...ref,
-                                    url: `${basePath}${cleanUrl}`
-                                };
-                            }
-                            return ref;
-                        });
-
-                        return (
-                            <>
-                                <References references={resolvedReferences} />
-                                <ReferenceHover references={resolvedReferences} />
-                            </>
-                        );
-                    })()
-                )}
+                <References references={resolvedReferences} />
+                <ReferenceHover references={resolvedReferences} />
 
                 <div className="mt-4 border-t border-gray-200 pt-8 mx-auto" style={{ maxWidth: '48rem', width: '100%' }}>
                     <p className="text-gray-500 italic text-sm">

@@ -1,23 +1,25 @@
-import Link from "next/link";
 import Image from "next/image";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { getCombinedPosts } from "@/lib/posts";
-import { TAG_GROUPS, postInGroup } from "@/lib/tag-groups";
+import { TAG_GROUPS, rowTopics } from "@/lib/tag-groups";
 import LandingBlogList from "@/components/LandingBlogList";
+import HomeTabs from "@/components/HomeTabs";
+import WorkHistory from "@/components/WorkHistory";
 
-export default function Home() {
+// Shared by / and /about, so moving between them keeps the page in place and
+// only switches tabs.
+export default function HomeLayout({ children }: { children: ReactNode }) {
   const posts = getCombinedPosts();
   // Landing filters are tag groups; only show groups that have posts.
-  const tags = TAG_GROUPS.map((g) => g.name).filter((name) =>
-    posts.some((p) => postInGroup(p.frontMatter.tags, name))
-  );
+  const topics = new Set(rowTopics(posts).values());
+  const tags = TAG_GROUPS.map((g) => g.name).filter((name) => topics.has(name));
 
   return (
-    <section className="max-w-3xl mx-auto">
+    <section className="home-page max-w-3xl mx-auto">
       {/* Letter Header */}
       <div className="mb-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4 sm:gap-6 md:gap-8 mb-6">
-          <div className="flex-shrink-0 w-full sm:w-auto">
+          <div className="home-photo flex-shrink-0 w-full sm:w-auto">
             <Image
               src="https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/photos/IMG_5522.webp"
               alt="Yash Bonde"
@@ -28,7 +30,7 @@ export default function Home() {
 
             />
           </div>
-          <div className="flex-1">
+          <div className="home-intro flex-1">
             <p className="text-3xl font-serif font-bold text-ink  mb-2">Yash's Notes</p>
             <p className="text-base text-ink mb-6">AI Engineer, Founder&apos;s Office • Razorpay. AI Researcher. Lived a 0 → 1 Devtool Startup. Product Builder. Developing{' '}
               <a href="https://artha-pearl.vercel.app"
@@ -60,11 +62,17 @@ export default function Home() {
         </div>
       </div>
 
-      <Suspense>
-        <LandingBlogList initialPosts={posts} initialTags={tags} />
-      </Suspense>
+      <HomeTabs
+        artifacts={
+          <Suspense>
+            <LandingBlogList initialPosts={posts} initialTags={tags} />
+          </Suspense>
+        }
+        work={<WorkHistory />}
+      />
+      {children}
 
-      <div className="mt-8 border-t border-gray-200 pt-8 mx-auto" style={{ maxWidth: '48rem', width: '100%' }}>
+      <div className="home-footer mt-8 border-t border-gray-200 pt-8 mx-auto" style={{ maxWidth: '48rem', width: '100%' }}>
         <p className="text-gray-500 italic text-sm">
           The opinions expressed herein are solely those of the author in their individual capacity and do not necessarily reflect the official policy or position of any current or former employer, client, or affiliated organization.
           {" "}

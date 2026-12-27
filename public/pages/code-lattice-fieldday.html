@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="A fictional cloud app that brings irrigation, harvest and crew jobs onto one board across several farms.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-31q/xsUNqKImamSfMIj02LAPYineAzPXVmAVFnytyGw=' 'sha256-guuVneJVTdUAJf2VuHar8kDT/sw6McT1Kswfqv52z/0=' 'sha256-cj+lBzcvFznDlqp3ahZ4T4/iNEYoub7ujRigqHbLk+Y='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-31q/xsUNqKImamSfMIj02LAPYineAzPXVmAVFnytyGw=' 'sha256-guuVneJVTdUAJf2VuHar8kDT/sw6McT1Kswfqv52z/0=' 'sha256-5sdiiEmju5cHZ/k74TbONrvY5sOlyLvcsKRwUSZ3YB8='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
   <title>Code Lattice for Fieldday</title>
   <style>
     :root { color-scheme: light dark; --bg: #fff; --fg: #1d1d1f; --muted: #86868b; --line: #e5e5ea; }
@@ -93,11 +93,23 @@
   </style>
 </head>
 <body>
+<!-- home-bar -->
+<style>
+.home-bar{all:initial;color-scheme:inherit;position:fixed;z-index:9999;inset:0 0 auto 0;box-sizing:border-box;height:40px;display:flex;align-items:center;padding:0 16px;background:light-dark(#fff,#161616);border-bottom:1px solid light-dark(#d1d5db,#333)}
+.home-bar a{all:unset;cursor:pointer;color:light-dark(#111,#eee);font:500 13px/40px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif}
+.home-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.home-bar a:focus-visible{outline:2px solid;outline-offset:-8px}
+html{padding-top:40px;scroll-padding-top:52px}
+#minimap{top:52px;max-height:calc(100vh - 64px)}
+@media print{.home-bar{display:none}html{padding-top:0}}
+</style>
+<nav class="home-bar" aria-label="Site"><a href="/">&larr; Back to yashbonde.com</a></nav>
+<!-- /home-bar -->
 <div class="page">
 <main>
 <div class="eyebrow">Fieldday · cloud software · multi-farm operations</div>
 <h1>Code Lattice for Fieldday</h1>
-<p class="byline">Fictional case study for the <a href="/pages/code-lattice-paper.html">Code Lattice paper</a> · <a class="me" href="https://yashbonde.com">Yash Bonde</a> · <a href="https://github.com/yashbonde">GitHub</a> · <a href="https://in.linkedin.com/in/yash-bonde">LinkedIn</a></p>
+<p class="byline">Fictional case study for the <a href="/blogs/code-lattice-paper">Code Lattice paper</a> · <a class="me" href="https://yashbonde.com">Yash Bonde</a> · <a href="https://github.com/yashbonde">GitHub</a> · <a href="https://in.linkedin.com/in/yash-bonde">LinkedIn</a></p>
   <p class="acl">At 6 a.m. Jo has a canal slot at East Bank, a milk tank on hold at Hilltop and a truck due at the co-op. Today each has its own app. In the proposed Fieldday cloud app she opens one morning board, selects a farm and deals with the item that needs her first.</p>
   <h3 id="scope-sankey" data-toc>Data flow across system</h3>
   <div class="variant-toggle" id="sankey-variant"><button type="button" data-variant="current" aria-pressed="true">Current</button><button type="button" data-variant="v2" aria-pressed="false">Proposed</button><span class="note"></span></div>
@@ -590,15 +602,15 @@ function renderSankey(D) {
     let T = new Set(); G.forEach(g => tablesOf(g).forEach(t => T.add(t)));
     if (n.layer === 5) T = new Set([n]);
     if (n.layer === 4) T = new Set([...T].filter(t => t.name.split(":")[0] === n.name));
-    const D = new Set([...T].map(t => t.name.split(":")[0]));             // datastore names behind the tables (no nodes of their own)
-    const dbNames = [...D].join(", ");
+    const dbs = new Set([...T].map(t => t.name.split(":")[0]));             // datastore names behind the tables (no nodes of their own)
+    const dbNames = [...dbs].join(", ");
     const pair = (a, b) => (a.layer !== 0 || n.layer !== 0 || a === n) && ops.some(o => (a.layer === 0 && rolesFor(o).includes(a.name) && o[1].includes(b.name)) || (a.layer === 1 && o[1].includes(a.name) && (pageRoute(o) === b.name || (n.layer !== 2 && b.layer === 3 && o[2] === b.name))) || (a.layer === 2 && pageRoute(o) === a.name && o[2] === b.name));
     const keep = l => (l.source.layer <= 2 && pair(l.source, l.target))
       || (l.source.layer === 3 && G.has(l.source) && T.has(l.target));
     lk.attr("stroke-opacity", l => keep(l) ? .7 : .04);
     fk.attr("stroke-opacity", f => n.layer === 5 ? ((f.src === n || f.dst === n) ? .9 : .04) : (T.has(f.src) && T.has(f.dst) ? fkBase(f) : .04))
       .attr("stroke-width", f => n.layer === 5 && (f.src === n || f.dst === n) ? 1.5 : 1);
-    const kept = new Set([...C, ...P, ...S, ...G, ...D, ...T]);
+    const kept = new Set([...C, ...P, ...S, ...G, ...dbs, ...T]);
     if (n.layer === 5) fkData.forEach(f => { if (f.src === n) kept.add(f.dst); if (f.dst === n) kept.add(f.src); });
     nd.attr("opacity", d => kept.has(d) ? 1 : .2);
     gwFocusTables(T);

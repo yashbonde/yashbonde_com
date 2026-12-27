@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Lattice Skill</title>
+<style>
+:root{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif;--mono:"SF Mono",SFMono-Regular,ui-monospace,Menlo,"Cascadia Mono",Consolas,"Ubuntu Mono","DejaVu Sans Mono",monospace;color-scheme:light dark;--bg:light-dark(#fff,#121416);--ink:light-dark(#111214,#e6e7e9);--muted:light-dark(#55595f,#a3a8b0);--rule:light-dark(#d6d8db,#33373d);--blue:light-dark(#00629b,#6cb8e6)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);letter-spacing:-.003em;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:40px max(16px,4vw) 60px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+h2{font-size:21px;letter-spacing:-.015em;margin:40px 0 8px}
+h3{font-size:17px;letter-spacing:-.01em;margin:26px 0 6px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--rule);padding:6px 10px 6px 0;text-align:left;vertical-align:top}
+th{border-bottom:1px solid var(--ink);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.byline{color:var(--muted);font-size:14px}
+.byline a{color:var(--muted)}
+.byline .me{color:var(--ink);font-weight:600;text-decoration:none}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+li{margin:0 0 6px}
+li p{margin:0}
+</style></head><body>
+<!-- home-bar -->
+<style>
+.home-bar{all:initial;color-scheme:inherit;position:fixed;z-index:9999;inset:0 0 auto 0;box-sizing:border-box;height:40px;display:flex;align-items:center;padding:0 16px;background:light-dark(#fff,#161616);border-bottom:1px solid light-dark(#d1d5db,#333)}
+.home-bar a{all:unset;cursor:pointer;color:light-dark(#111,#eee);font:500 13px/40px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif}
+.home-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.home-bar a:focus-visible{outline:2px solid;outline-offset:-8px}
+html{padding-top:40px;scroll-padding-top:52px}
+@media print{.home-bar{display:none}html{padding-top:0}}
+</style>
+<nav class="home-bar" aria-label="Site"><a href="/">&larr; Back to yashbonde.com</a></nav>
+<!-- /home-bar -->
+<main>
+<h1>Code Lattice Skill</h1>
+<p class="byline">Test record for the <code>pr-experience</code> skill · <time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/yashbonde/toroid-kernel/pull/37">Pull request #37</a> · <a class="me" href="https://yashbonde.com">Yash Bonde</a> · <a href="https://github.com/yashbonde">GitHub</a> · <a href="https://in.linkedin.com/in/yash-bonde">LinkedIn</a></p>
+<p>A record of how <code>skills/pr-experience/</code> was written and tested on 27 Dec 2026.
+The skill tells an agent how to commit, what a pull request description
+contains, and how to report its experience. It was tested by a swarm of weak
+agents and changed after each round.</p>
+<p>The idea comes from
+<a href="https://github.com/yashbonde/toroid-kernel/pull/18#issuecomment-8115747368">this comment on #18</a>:
+every pull request reports what the run learnt about Toroid, the reports are
+collected on one issue, and a later batch run turns them into code.</p>
+<h2 id="what-the-skill-produces">What the skill produces</h2>
+<p>For every pull request, three things:</p>
+<ol>
+<li>A PR description with <code>## Summary</code>, <code>## Lattice diff</code> and <code>## Validation</code>.
+The lattice diff has a size line, a table of the nodes the PR touches, a
+wiring diagram, a <code>Does not change</code> line, and two sankey images of the
+session's tool traffic: current and proposed.</li>
+<li>A PR comment that starts with <code>## Toroid Experience</code>: tool-call counts and
+proposals of kind Evolution, Erosion or Caprock.</li>
+<li>A comment on the tracking issue,
+<a href="https://github.com/yashbonde/toroid-kernel/issues/20">#20</a>, that lists the
+proposals as checkboxes and links to the PR comment.</li>
+</ol>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skills/pr-experience/SKILL.md</code></td>
+<td>The guideline: five steps, gotchas, a final checklist</td>
+</tr>
+<tr>
+<td><code>skills/pr-experience/tally.py</code></td>
+<td>Finds the calling session, draws both sankeys, prints both comments</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>A short pointer to the skill; the Toroid CLI and opencode both read it</td>
+</tr>
+<tr>
+<td><code>Makefile</code></td>
+<td><code>make install-skills</code> links each <code>skills/&lt;name&gt;/SKILL.md</code> into <code>~/.agents/skills/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-tested">How it was tested</h2>
+<p>Each agent ran in its own git worktree cut from <code>origin/master</code>, with the skill
+files copied in. Each got the same task: make up one tiny feature (at most 30
+lines of Go plus a test), commit it, and raise a pull request. The feature did
+not matter; the three outputs did. A checker script then read every PR, PR
+comment and issue comment through <code>gh</code> and compared them with the skill.</p>
+<ul>
+<li>Harnesses: Toroid (<code>examples/cli --run</code>) and opencode 1.1.60.</li>
+<li>Models: <code>deepseek/deepseek-v4.1-flash</code> and its <code>-1214</code> and <code>-1017</code> variants,
+through OpenRouter.</li>
+<li>Prompt styles: <em>bare</em> (the task only), <em>min</em> (plus "follow the repository's
+instructions"), <em>explicit</em> (plus "read the skill first"), <em>persona</em> (a terse
+senior engineer), and a custom opencode system prompt.</li>
+</ul>
+<p>Toroid's CLI has no system-prompt flag, so only opencode got a true custom
+system prompt. For Toroid the persona was a preamble in the prompt.</p>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Round 1</th>
+<th>Round 2</th>
+<th>Round 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill version</td>
+<td>Hand-counted evidence</td>
+<td>Tally script, mermaid sankey</td>
+<td>Tally script, two SVG sankeys</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>6</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Test PRs</td>
+<td>#21 to #26</td>
+<td>#27 to #32</td>
+<td>#33 to #36</td>
+</tr>
+<tr>
+<td>All three outputs in the right structure</td>
+<td>6 of 6</td>
+<td>6 of 6</td>
+<td>4 of 4</td>
+</tr>
+<tr>
+<td>Tool calls reported per agent</td>
+<td>29 to 57</td>
+<td>7 to 24</td>
+<td>13 to 23</td>
+</tr>
+<tr>
+<td>Proposals in the standard wording</td>
+<td>0 of 15</td>
+<td>9 of 9</td>
+<td>8 of 8</td>
+</tr>
+<tr>
+<td>Proposals about the trace store itself</td>
+<td>6 of 6 agents</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A test listed as a node</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Sankey present and consistent with the comment</td>
+<td>not asked for</td>
+<td>6 of 6</td>
+<td>4 of 4</td>
+</tr>
+</tbody>
+</table>
+<p>All sixteen test PRs were closed without merging.</p>
+<h2 id="what-each-round-changed">What each round changed</h2>
+<h3 id="after-round-1">After round 1</h3>
+<p>Structure held, but the evidence did not.</p>
+<ul>
+<li>Every agent queried the trace by hand: 7 to 25 <code>sqlite3</code> commands in the
+Toroid logs, and opencode agents read opencode's storage files with ad-hoc
+Python. All six then proposed some form of "add a trace tool", which is a
+lesson about the skill, not about Toroid.</li>
+<li>The same lesson came back in six wordings, and "add a search tool" was
+labelled Evolution by some agents and Erosion by others. The tracking issue
+could not count repeats.</li>
+<li>opencode agents named three different trace sources.</li>
+</ul>
+<p>Changes: <code>tally.py</code> was added. One call finds the session, counts the calls,
+sorts the shell calls into groups and prints both comments. Standard proposals
+got fixed wording and thresholds (two calls and a tenth of the shell traffic).
+The skill gained a gotchas section and a final checklist.</p>
+<h3 id="after-round-2">After round 2</h3>
+<p>All six agents were consistent. Two changes came from review, not from
+failures:</p>
+<ul>
+<li>The sankey became an SVG in the style of the Code Lattice diagrams (four
+columns: INTENT, TOOL, RUNS IN, TOUCHES) instead of a mermaid block.</li>
+<li>There are two of them. The proposed one rewires the calls that the standard
+proposals move and marks them in purple.</li>
+</ul>
+<p>One script fix: <code>cd x &amp;&amp; go test</code> no longer counts as a chained command.</p>
+<h3 id="after-round-3">After round 3</h3>
+<p>No changes. All four agents passed every check, and both image links in each
+PR returned 200.</p>
+<h2 id="how-the-pieces-work">How the pieces work</h2>
+<p><strong>Finding the session.</strong> An agent does not know its own trace id. The script
+takes a random marker word as its argument. The command that runs the script is
+itself a logged tool call that contains the marker, so the script searches for
+it: first in Toroid's <code>events</code> table, then in <code>opencode export</code> output for the
+sessions of the current directory.</p>
+<p><strong>The sankeys.</strong> Each call becomes one path: intent, tool, where it runs, what
+it touches. A <code>bash</code> call gets its intent from its group (print a file, search
+and inspect, build and verify, edit in place, git and gh, trace and report,
+mixed, other). GitHub only shows images that are in the repository, so the
+script writes both SVG files under <code>diagrams/lattice/</code>, commits them on the PR
+branch and pushes. Every PR therefore has a second commit,
+<code>docs(diagrams): add lattice sankey for &lt;branch&gt;</code>.</p>
+<p><strong>Standard proposals.</strong> Fixed wording, so that repeats can be counted:</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Kind</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bash</code> only printed a file</td>
+<td>Erosion</td>
+<td>Read files with <code>read</code>, not <code>cat</code>, <code>head</code> or <code>sed -n</code> via <code>bash</code></td>
+</tr>
+<tr>
+<td><code>bash</code> only searched, under Toroid</td>
+<td>Evolution</td>
+<td>Add a <code>search</code> tool</td>
+</tr>
+<tr>
+<td><code>bash</code> only searched, harness has search tools</td>
+<td>Erosion</td>
+<td>Search with the search tools, not <code>grep</code>, <code>find</code> or <code>ls</code> via <code>bash</code></td>
+</tr>
+<tr>
+<td><code>bash</code> only built or tested</td>
+<td>Evolution</td>
+<td>Add a <code>build</code> tool</td>
+</tr>
+<tr>
+<td><code>bash</code> changed a file</td>
+<td>Erosion</td>
+<td>Rewrite files with <code>edit</code>, not <code>sed -i</code> or a shell redirect</td>
+</tr>
+<tr>
+<td>Half or more of the <code>bash</code> calls chain commands</td>
+<td>Caprock</td>
+<td>One call, one command</td>
+</tr>
+</tbody>
+</table>
+<p>An agent may add at most two rows of its own for things the script cannot see,
+such as a tool that failed twice for the same cause. No agent did so in rounds
+2 and 3.</p>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>Counts stop when the script runs.</strong> The PR does not exist yet at that
+point, so the calls that create the PR and post the comments are missed. One
+agent reported 23 calls where its trace ended at 37.</li>
+<li><strong>Heavy chaining blurs the sankey.</strong> These agents chain most shell calls, so
+much of the traffic lands in a "Mixed shell" band and "One call, one command"
+fires in nearly every PR.</li>
+<li><strong>Two harnesses.</strong> The script knows Toroid and opencode. Under anything else
+the skill falls back to hand counting and leaves the sankeys out.</li>
+<li><strong>Sankey files land on <code>master</code>.</strong> Two SVG files per merged PR accumulate
+under <code>diagrams/lattice/</code>. A dedicated assets branch would avoid that.</li>
+<li><strong>The worked example leaked.</strong> Several agents implemented the skill's own
+example (<code>HumanBytes</code>), so the test features were not independent.</li>
+<li><strong>Rendering on GitHub was checked by fetching the images, not by viewing a
+PR page.</strong></li>
+<li><strong>The test comments are still on issue 20.</strong> Sixteen comments from the test
+PRs remain there. Their counts are real, but they come from test runs.</li>
+</ul>
+<h2 id="not-done-yet">Not done yet</h2>
+<ul>
+<li>A run after every 50 sessions that turns the open items on issue 20 into
+code.</li>
+<li>Folding the issue comments into the checklist in the issue body.</li>
+<li>Project-level skill discovery in <code>skills.go</code>, so that <code>make install-skills</code>
+is not needed.</li>
+</ul>
+</main></body></html>
