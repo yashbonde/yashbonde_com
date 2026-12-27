@@ -7,9 +7,9 @@ tags:
 - Neural Networks
 references:
 - title: Multi-Head Attention
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/5.webp
+  url: https://data.yashbonde.com/website/images/vo/5.webp
 - title: Encoder Architecture
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/3.webp
+  url: https://data.yashbonde.com/website/images/vo/3.webp
 ---
 
 The biggest issue I find when learning AI is the lack of proper, well documented and most importantly simple code. Often the people who write these codes are professionals who spend most of their time writing industry grade software, but for people like me who don't have a lot of experience or practice with writing code and even less implementing research papers, this is a problem. Even the code that is available online doesn't properly explain the reason behind selecting a particular strategy, why one tensorflow function was used over the other, or which tensorflow function should be used here. Another problem, lack of computing power or data sets used by researchers, and even if somehow we are able to get those, how to actually use it! Well no more worries, I am here trying to solve this. In a previous blog post I wrote about the gist of this model. And here we finally tackle how to build this thing.
@@ -94,7 +94,7 @@ Next we define four more placeholders, `input_placeholder` for the input sequenc
 
 ## [Masked] Multihead Attention
 
-![Multi-Head Attention](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/5.webp)
+![Multi-Head Attention](https://data.yashbonde.com/website/images/vo/5.webp)
 
 Shifting to the model architecture, if you think about it both the multihead attention are very complex and entities of their own, so we can convert them into functions, where they simply return the output tensor. This is what we have done by creating separate functions, though both can be converted into a single function. I just find having them as two different entities more convenient. At line-75 we start the `multihead_attention()` which takes four arguments, three of which are as explained previously and a reuse argument.
 
@@ -108,7 +108,7 @@ In case of masked multihead attention we simply multiply another value (masking 
 
 ## Encoder
 
-![Encoder Architecture](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/3.webp)
+![Encoder Architecture](https://data.yashbonde.com/website/images/vo/3.webp)
 
 Once done with the multihead attention rest of the code is quite easy to build. Here too we use variable scopes to keep track of variables that are being generated. We also make an empty list that we will populate with the outputs of each stack called `stack_op_tensors`. Next we iterate over the number of stacks that we have, if the we are at the first stack we need to give the input to model as input, otherwise we have to use the output of previous stack. Then we again open a variable scope and reuse them when needed. We get the output from multihead attention and perform further operations on it. For now I am using l2-normalisation, but feel free to use anyone that you think fits properly.
 

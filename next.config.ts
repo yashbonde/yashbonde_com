@@ -8,15 +8,8 @@ const nextConfig: NextConfig = {
 
   // Image optimization
   images: {
-    formats: ['image/webp', 'image/avif'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'ndotovhaihcfvwintgpc.supabase.co',
-        port: '',
-        pathname: '/storage/v1/object/public/**',
-      },
-    ],
+    // Pictures come straight from R2, not through the site's own resizer.
+    unoptimized: true,
   },
 
   // Compression

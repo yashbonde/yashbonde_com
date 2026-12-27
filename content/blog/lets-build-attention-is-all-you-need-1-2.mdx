@@ -8,19 +8,19 @@ tags:
 - Notes
 references:
 - title: RNN Diagram
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/1.webp
+  url: https://data.yashbonde.com/website/images/vo/1.webp
 - title: Transformer Network Architecture
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/2.webp
+  url: https://data.yashbonde.com/website/images/vo/2.webp
 - title: Attention Mechanism
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/3.webp
+  url: https://data.yashbonde.com/website/images/vo/3.webp
 - title: Multi-Head Attention
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/4.webp
+  url: https://data.yashbonde.com/website/images/vo/4.webp
 - title: Positional Encoding Example
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/5.webp
+  url: https://data.yashbonde.com/website/images/vo/5.webp
 - title: Positional Encoding
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/6.webp
+  url: https://data.yashbonde.com/website/images/vo/6.webp
 - title: Selection of columns
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/7.webp
+  url: https://data.yashbonde.com/website/images/vo/7.webp
 ---
 
 Have you ever been with someone who speaks alot, and even if you pay close attention, you miss out on some of the details. Well computers are absolutely horrible at that, they can't remember anything. Even the state-of-the-art machines out their can't remember things beyond a few steps. This kind of information that depends on time i.e. sequential, is called temporal knowledge. And solving temporal problems has created solutions no one thought were possible, think of the practically global language translator Google Translate.
@@ -35,7 +35,7 @@ The most common neural networks used are called Long Short Term Memory (LSTM), b
 
 3. **Distance each word has to travel**: Now this is going to be a bit tricky to explain in words so look at the diagram below. What you are seeing is a simple RNN, ignore the x, W, h, y. But the word 'Echt' has to travel multiple steps. The last red layer has to store the encoded information. If you think of large sentences which are over 50 words long, the amount of distance each word has to travel increases linearly. And since we keep writing over that encoded information, we are sure to loose important words that come early in the sentence. After encoding it also has to travel to get to it's decoded destination.
 
-![RNN Diagram](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/1.webp)
+![RNN Diagram](https://data.yashbonde.com/website/images/vo/1.webp)
 
 *Figure 1: Simple RNN architecture showing the sequential processing problem. The word 'Echt' must travel through multiple time steps, causing information loss and computational inefficiency for long sequences.*
 
@@ -49,7 +49,7 @@ The encoder not only creates hidden states that are fed into decoder like conven
 
 But even if we have solved the 3rd point, we still are left to solve the first two points. This is where transformer network comes to play. Attention is all you need, is not only a very catchy title for a research paper but also a very appropriate. The authors demostrated that by just using attention they outperformed the conventional models. But for me the greatest achievement was the clever way their model works. The network looks something like this:
 
-![Transformer Network Architecture](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/2.webp)
+![Transformer Network Architecture](https://data.yashbonde.com/website/images/vo/2.webp)
 
 *Figure 2: Complete Transformer architecture with encoder (left) and decoder (right) stacks. Each stack contains 6 layers (3 encoder + 3 decoder), with Multi-Head Attention as the key innovation replacing sequential RNN processing.*
 
@@ -65,13 +65,13 @@ To implement attention the transformer network uses something called the multihe
 
 The attention mechanism used here is additive and also uses dot-product. The reason for the formula used can be explained much more effectively using visualisations. Look at the image below and you will get a better idea:
 
-![Attention Mechanism](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/3.webp)
+![Attention Mechanism](https://data.yashbonde.com/website/images/vo/3.webp)
 
 *Figure 3: Scaled Dot-Product Attention mechanism showing the mathematical relationship between Query (Q), Key (K), and Value (V) matrices. The formula demonstrates how attention weights are computed and applied to values, where dk = dmodel/num_heads.*
 
 The MHA is just a larger implementation of attention mechanism. Rather than using one attention over the text, we apply 8 (in paper) attention heads, merge these heads and perform further operations. Main advantage is that using more than one attention heads, reduces variance and also allows for better learning over time. Maybe the different heads learn to attend to different things, but final output is same. Scaled Dot-Product Attention is the one explained above. The unit looks as follows:
 
-![Multi-Head Attention](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/4.webp)
+![Multi-Head Attention](https://data.yashbonde.com/website/images/vo/4.webp)
 
 *Figure 4: Multi-Head Attention unit showing how multiple attention heads (typically 8) are processed in parallel and then concatenated. The optional masking mechanism prevents the model from attending to future positions during training.*
 
@@ -83,19 +83,19 @@ We use MHA, MaskedMHA, combined with feedforward network to create one module. T
 
 Since we are processing both the input and output sentences simultaneously, our model does not have an understanding of positions and places of words in sequence. To give knowledge about positions authors use a simple cosine based encoding method. The simple idea behind using cosines is like giving each position a vector of values in between -1 and +1. So each positional vector then behaves like a giant array of switches which are either off or on or somewhere in the middle. The encoding can be visualised as:
 
-![Positional Encoding Example](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/5.webp)
+![Positional Encoding Example](https://data.yashbonde.com/website/images/vo/5.webp)
 
 *Figure 5: Positional encoding visualization for a vocabulary size of 512 words. Each position gets a unique vector representation using sine and cosine functions of different frequencies, allowing the model to understand word order without sequential processing.*
 
 The following functions were chosen because the authors imagined it would allow model to learn to attend by relative positions and because the simplicity of it allows to use it on sentences longer than the ones it was trained on.
 
-![Positional Encoding](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/6.webp)
+![Positional Encoding](https://data.yashbonde.com/website/images/vo/6.webp)
 
 *Figure 6: Mathematical formulation of positional encoding using sine and cosine functions. The encoding allows the model to learn relative positions and generalize to sequences longer than those seen during training.*
 
 Think of this in the following way, we have a large number of cosine functions of varying wavelengths/frequencies and for each position we have to select a column corresponding to that index. Something like this:
 
-![Selection of columns](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/vo/7.webp)
+![Selection of columns](https://data.yashbonde.com/website/images/vo/7.webp)
 
 *Figure 7: Column selection process for positional encoding. Each position corresponds to a specific column in the encoding matrix, creating unique vector representations that help the model understand word order and relative positions in the sequence.*
 

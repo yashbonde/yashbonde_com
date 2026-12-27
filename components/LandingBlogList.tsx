@@ -159,7 +159,7 @@ function Card({ card, posts, topic, date, renderPostLink }: {
                 )}
             </div>
             <div className="card-picture" data-contain={card.contain}>
-                <Image src={card.image} alt="" fill unoptimized />
+                <Image src={card.image} alt="" fill />
             </div>
         </div>
     );

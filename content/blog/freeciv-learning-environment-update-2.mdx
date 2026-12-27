@@ -16,7 +16,7 @@ references:
 - title: packets
   url: https://github.com/freeciv/freeciv/blob/master/common/networking/packets.def
 - title: Freeciv Package Structure
-  url: https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/old/freeciv01.svg
+  url: https://data.yashbonde.com/website/images/old/freeciv01.svg
 - title: LinkedIn
   url: https://www.linkedin.com/in/yash-bonde/
 - title: repo
@@ -39,7 +39,7 @@ That all went in vain when I realised that modifying the source code is not only
 
 Cool now we have access to the packets which are language independent and so we can think of the server as API where we can send the correct packets and use the information sent to us. This allows us to change the structure of the package from the original one, now we have three parts to the python package **Packet Manager**, **Inference Engine** and lastly **World**.
 
-![Freeciv Package Structure](https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/old/freeciv01.svg)
+![Freeciv Package Structure](https://data.yashbonde.com/website/images/old/freeciv01.svg)
 
 The **Packet Manager** is responsible for the transmitting and receiving the packets. The **Inference Engine** convert the information from server into deep learning understandable terms such as tile info and maps are converted to dense numpy arrays. **World** is the entry to our agent and this is where it takes all the actions. The above written order is also the way this is supposed to be built, though personally I am most excited for Inference Engine part.
 

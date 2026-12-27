@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   icons: {
-    icon: "https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/images/favicon.svg",
+    icon: "https://data.yashbonde.com/website/images/favicon.svg",
   },
   alternates: {
     canonical: "/",

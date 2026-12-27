@@ -51,9 +51,9 @@ const POST_INDEX: { slug: string; url?: string; title: string; date: string; tag
     { group: "Code Lattice: New dimensions for coding", slug: "code-lattice-skill", url: "/pages/code-lattice-skill.html", title: "Code Lattice Skill", date: "2026-12-27", tags: ["Agent Engineering"] },
     { group: "Code Lattice: New dimensions for coding", slug: "code-lattice-related-work", url: "/pages/code-lattice-related-work.html", title: "Code Lattice: Related Work", date: "2026-12-06", tags: ["Agent Engineering"] },
 
-    { slug: "artha-bench", title: "Can a model build the library?", date: "2026-08-09", tags: ["Project Artha"], ogImage: "https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/images/artha-bench-temple.webp" },
-    { slug: "razorpay-ai-learnings", title: "8 lessons working in Agentic Era", date: "2026-07-31", tags: ["Razorpay", "Agent Engineering"], ogImage: "https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/images/red-mountain-viaduct.webp" },
-    { slug: "toroid-agentic-kernels", title: "Toroid: Agentic Micro-Kernels", date: "2026-04-20", tags: ["Toroid Kernel", "Agent Engineering"], ogImage: "https://ndotovhaihcfvwintgpc.supabase.co/storage/v1/object/public/yashbonde/images/toroid-OG-image.og.jpg" },
+    { slug: "artha-bench", title: "Can a model build the library?", date: "2026-08-09", tags: ["Project Artha"], ogImage: "https://data.yashbonde.com/website/images/artha-bench-temple.webp" },
+    { slug: "razorpay-ai-learnings", title: "8 lessons working in Agentic Era", date: "2026-07-31", tags: ["Razorpay", "Agent Engineering"], ogImage: "https://data.yashbonde.com/website/images/red-mountain-viaduct.webp" },
+    { slug: "toroid-agentic-kernels", title: "Toroid: Agentic Micro-Kernels", date: "2026-04-20", tags: ["Toroid Kernel", "Agent Engineering"], ogImage: "https://data.yashbonde.com/website/images/toroid-OG-image.og.jpg" },
     // { slug: "automata/6-anna-nueral-model", title: "Neural Automata #6: ANNA", date: "2026-02-13", tags: ["Notes", "Neural Automata", "Neural Networks", "Research"] },
     // { slug: "automata/5-i-mean-why", title: "Neural Automata #5: I mean, why?", date: "2026-02-12", tags: ["Notes", "Neural Automata", "Neural Networks", "Research"] },
 
