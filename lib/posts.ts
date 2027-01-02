@@ -44,6 +44,9 @@ export type Post = {
 // metadata comes from MDX frontmatter so titles, tags, and visibility have one
 // source of truth.
 const POST_INDEX: { slug: string; url?: string; title: string; date: string; tags: string[]; group?: string; subgroup?: string; generated?: boolean; eyebrow?: string; generator?: string; ogImage?: string }[] = [
+    // 2027
+    { slug: "toroid-kernel", url: "https://toroid-kernel.yashbonde.com", title: "Toroid Kernel: a harness for distributed intelligence", date: "2027-01-02", tags: ["Toroid Kernel", "Agent Engineering"] },
+
     // 2026
     { group: "Code Lattice: New dimensions for coding", slug: "code-lattice-paper", title: "Code Lattice: Traffic-Shaped Codebases Under Human Judgement", date: "2026-12-09", tags: ["Agent Engineering"] },
     { group: "Code Lattice: New dimensions for coding", slug: "code-lattice-toroid", url: "/pages/code-lattice-toroid.html", title: "Code Lattice for Toroid", date: "2026-12-10", tags: ["Agent Engineering"] },
